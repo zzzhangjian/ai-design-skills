@@ -5,7 +5,7 @@ description: >-
   UI/UX design (ui-ux-design), evidence-based interface review and code fixes (ui-ux-review),
   a daily self-evolving design knowledge base (design-evolution), and the combined warm-up ->
   design -> review -> learn pipeline. Use when the user asks what this project can do, 你有哪些
-  设计技能, which capability fits a task, or wants them run as one workflow. Routes and sequences
+  设计技能, which capability fits a task, or wants them as one workflow. Routes and sequences
   only; the named skills do the actual work.
 ---
 
