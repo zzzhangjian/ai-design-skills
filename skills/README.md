@@ -1,6 +1,6 @@
 # 技能索引
 
-每个子目录是一个独立技能，包含 `SKILL.md` 及可选的 `references/`、`scripts/`、`assets/`。
+每个子目录是一个独立技能，包含 `SKILL.md` 及可选的 `references/`、`scripts/`、`assets/`。面向 agent 的技能总览与调度规则见 [`SKILL.md`](./SKILL.md)。
 
 | 技能 | 用途 | 适用人群 |
 |---|---|---|
