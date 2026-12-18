@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-19",
+  "counts": {
+    "sources": 18,
+    "inspiration": 51,
+    "components": 95,
+    "motion": 85,
+    "shaders": 52,
+    "charts": 39,
+    "prompts": 14,
+    "playbook": 76,
+    "inbox": 27
+  },
+  "inboxNew": 27,
+  "sources": {
+    "awwwards": {
+      "mode": "feed",
+      "lastSuccess": "2026-12-19T01:29:34",
+      "lastNew": 3
+    },
+    "godly": {
+      "mode": "feed",
+      "lastSuccess": "2026-12-19T01:29:44",
+      "lastNew": 3
+    },
+    "scrolltide": {
+      "mode": "feed",
+      "lastSuccess": "2026-12-19T01:29:45",
+      "lastNew": 0
+    },
+    "60fps": {
+      "mode": "feed",
+      "lastSuccess": "2026-12-19T01:29:49",
+      "lastNew": 0
+    },
+    "21st-dev": {
+      "mode": "feed",
+      "lastSuccess": "2026-12-19T01:29:54",
+      "lastNew": 3
+    },
+    "aceternity": {
+      "mode": "feed",
+      "lastSuccess": "2026-12-19T01:29:56",
+      "lastNew": 3
+    },
+    "magicui": {
+      "mode": "feed",
+      "lastSuccess": "2026-12-19T01:29:58",
+      "lastNew": 3
+    },
+    "threejs": {
+      "mode": "feed",
+      "lastSuccess": "2026-12-19T01:30:07",
+      "lastNew": 3
+    },
+    "shadertoy": {
+      "mode": "agent",
+      "lastSuccess": null,
+      "lastNew": null
+    },
+    "lovable": {
+      "mode": "feed",
+      "lastSuccess": "2026-12-19T01:30:32",
+      "lastNew": 3
+    },
+    "boardui": {
+      "mode": "feed",
+      "lastSuccess": "2026-12-19T01:30:37",
+      "lastNew": 0
+    },
+    "kobra": {
+      "mode": "feed",
+      "lastSuccess": "2026-12-19T01:30:40",
+      "lastNew": 0
+    },
+    "uiarc": {
+      "mode": "feed",
+      "lastSuccess": "2026-12-19T01:30:42",
+      "lastNew": 0
+    },
+    "evilcharts": {
+      "mode": "feed",
+      "lastSuccess": "2026-12-19T01:30:43",
+      "lastNew": 0
+    },
+    "transitions": {
+      "mode": "agent",
+      "lastSuccess": null,
+      "lastNew": null
+    },
+    "beui": {
+      "mode": "agent",
+      "lastSuccess": null,
+      "lastNew": null
+    },
+    "affectui": {
+      "mode": "feed",
+      "lastSuccess": "2026-12-19T01:30:45",
+      "lastNew": 3
+    },
+    "bencho": {
+      "mode": "feed",
+      "lastSuccess": "2026-12-19T01:30:48",
+      "lastNew": 3
+    }
+  }
+}

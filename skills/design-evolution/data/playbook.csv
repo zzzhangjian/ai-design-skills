@@ -1,0 +1,77 @@
+No,Category,Lesson,Rule,Why,Source,URL,Keywords,Date,Origin
+1,动效,非对称进出场,进入可延迟（约 100–200ms）、退出即时（约 100–150ms）；退出位移小、只做短 fade,退出快让界面跟手，进入稍慢让用户看清来源,transitions,https://transitions.dev/studio.html?lib=tooltip-open-close,"easing, exit, enter, tooltip, 进出场",2026-12-19,seed
+2,动效,入场用 ease-out,入场 ease-out；退出更短；开关与 toast 用 ease-out 而非 spring（spring 会抖）,ease-out 开头快，读起来更快,ui-skills,https://www.ui-skills.com/playbook/use-ease-out-on-enter,"ease-out, spring, enter, 缓动",2026-12-19,seed
+3,动效,入场从 95% 缩放开始,不要从 scale 0 放大；从 0.95–0.97 起步并配 fade,从 0 放大像「弹出来」，从 95% 更像「浮现」,ui-skills,https://www.ui-skills.com/playbook/avoid-entering-from-scale-zero,"scale, enter, 入场",2026-12-19,seed
+4,动效,用同一表面 morph 替代淡入淡出,按钮→菜单、spinner→check、触发器→列表等场景，让同一元素连续变形而非两元素交叉淡化,空间连续让用户知道「它去了哪里」,transitions,https://transitions.dev/studio.html?lib=dropdown-menu-morph,"morph, surface, continuity, 变形",2026-12-19,seed
+5,动效,enter 与 exit 走同一路径,进出场使用相同的位移轴与缩放，方向相反,表面开合才有「连接感」,ui-skills,https://www.ui-skills.com/playbook/enter-and-exit-on-the-same-path,"enter, exit, path, 路径",2026-12-19,seed
+6,动效,标签变化加短 blur,文字 / 数字切换时加 2–4px 的短 blur，避免闪动,blur 掩盖了字形跳变,transitions,https://transitions.dev/studio.html?lib=text-states-swap,"blur, label, text swap, 模糊",2026-12-19,seed
+7,动效,容器高度用 grid-template-rows 过渡,手风琴 / 展开区用 grid-template-rows: 0fr → 1fr 过渡，不动画 height,height 动画触发重排；grid 过渡只改合成属性,transitions,https://transitions.dev/studio.html?lib=accordion,"accordion, grid rows, height, 手风琴",2026-12-19,seed
+8,动效,数字变化分两档,大幅变化（>10% 或跨数量级）用 3D 滚筒 / 弹跳；小幅变化只让变动的位交叉淡化,重动效用在每个数字上会很吵,transitions,https://transitions.dev/studio.html?lib=number-pop-in,"number, odometer, pop, 数字",2026-12-19,seed
+9,动效,首屏错峰、重复操作即时,首屏 hero 入场错峰约 100ms；切 tab、开关等高频操作不做动画或 ≤120ms,重复动画拖慢熟练用户,ui-skills,https://www.ui-skills.com/playbook/stagger-infrequent-entrances,"stagger, hero, first load, 错峰",2026-12-19,seed
+10,动效,交互开合用可中断的 CSS transition,打开 / 关闭状态用 CSS transition，确保中途反向不卡顿；JS 驱动的 keyframe 动画在中断时会跳帧,可中断的过渡让快速反复操作不卡顿,ui-skills,https://www.ui-skills.com/playbook/use-interruptible-transitions,"transition, interrupt, css, 中断",2026-12-19,seed
+11,动效,Reduced motion 明确降级,prefers-reduced-motion 下去掉缩放 / 位移，改为 plain fade 或直接呈现终态,无障碍基线；也是组件库文档的范本写法,uiarc,https://uiarc.dev/components/button,"reduced motion, accessibility, fade, 降级",2026-12-19,seed
+12,动效,Hover 样式只在精确指针下生效,用 @media (hover: hover) and (pointer: fine) 包裹 hover 态,避免触屏上 hover 态「粘住」,uiarc,https://uiarc.dev/components/button,"hover, pointer, touch, media query",2026-12-19,seed
+13,动效,Loading 用 aria-busy 而非 disabled,异步加载中的按钮用 aria-busy / aria-disabled，不用 disabled,disabled 会让焦点丢失,uiarc,https://uiarc.dev/components/button,"aria-busy, loading, focus, disabled",2026-12-19,seed
+14,动效,材质隐喻统摄交互物理,选定一种材质（玻璃 / 纸 / 霜 / 金属 / 液体）后，所有动画的弹性、阻尼、形变都遵循该材质的物理,风格一致且用户能预判反馈,scrolltide,https://www.scrolltide.co/components,"material, metaphor, glass, paper, 材质",2026-12-19,seed
+15,动效,物理隐喻一句话可描述,每个控件只讲一个隐喻（liquid handle、tilts to the pointer、wake trail），并能在文档里一句话说清,隐喻清晰才能被复现,kobra,https://kobra.systems/components/slider,"metaphor, physics, liquid, tilt, 隐喻",2026-12-19,seed
+16,动效,声音反馈短、轻、合成,界面音效短促、低音量、合成生成，单层全局挂载；与动效成对出现,听觉反馈增强触觉感但不打扰,kobra,https://kobra.systems/components/sound,"sound, haptic, feedback, 音效",2026-12-19,seed
+17,动效,键盘优先的动效演示,可交互动效支持方向键 / Home / End 操作，不只是鼠标,可访问性与可演示性兼得,beui,https://beui.dev/components/motion/bookshelf,"keyboard, arrow keys, accessible, 键盘",2026-12-19,seed
+18,动效,边框光束与游走边框,AI 产品卡片的标志性边框：一段高光沿边框循环（遮罩 + motion）；CTA 按钮可用 SVG 描边 + stroke-dash 旋转,静态边框没有「活着」的感觉,magicui,https://magicui.design/docs/components/border-beam,"border beam, moving border, highlight, 边框光束",2026-12-19,seed
+19,动效,聚光 / 辉光跟随光标,径向渐变遮罩跟随鼠标，只照亮局部内容；悬停才「点亮」卡片,把注意力精确引到指针处,21st-dev,https://21st.dev/@jahed/components/spotlight-card,"spotlight, glow, cursor, mask, 聚光灯",2026-12-19,seed
+20,动效,滚动进度驱动形变,把滚动进度映射为布局形变（媒体展开 / 光束长度 / 文字解体），滚速影响幅度,滚动叙事比自动播放更有参与感,21st-dev,https://21st.dev/@arunachalam/components/scroll-expansion-hero,"scroll, expansion, scroll-driven, 滚动",2026-12-19,seed
+21,动效,用 2D 技术模拟 3D 并标明成本,CSS 3D 卡片环、Canvas 2D Bayer 抖动可替代 shader；文档注明「无 shader 成本」,低端设备与功耗友好,scrolltide,https://www.scrolltide.co/components,"css 3d, canvas 2d, performance, 2d 模拟 3d",2026-12-19,seed
+22,动效,菜单从触发器原点展开,下拉 / 菜单的动画原点设在触发器位置，而非屏幕中心,用户知道菜单「从哪来」,transitions,https://transitions.dev/studio.html?lib=menu-dropdown,"menu, origin, dropdown, transform-origin",2026-12-19,seed
+23,动效,弹出层从触发控件动画,popover / tooltip 从打开它的控件动画出现，并优先在附近显示,空间连续 + 减少鼠标移动,ui-skills,https://www.ui-skills.com/playbook/anchor-popovers-to-triggers,"popover, trigger, anchor, 弹出层",2026-12-19,seed
+24,AI 界面,AI 状态词汇成套,Thinking / Progress / Task List / Web Search / Agent Limits 作为一组独立组件设计，覆盖 AI 产品的完整状态机,状态不全会让 AI 产品在等待时「沉默」,boardui,https://www.boardui.com/components/agent-progress,"agent, states, thinking, progress, ai ui",2026-12-19,seed
+25,AI 界面,Agent 运行借用开发者熟悉的图示,用 Metro Map / Git Graph / Flame Graph / Petri Net / Org Chart 表达多 agent 编排、成本与时长,用户已有心智模型,affectui,https://www.affectui.com/components/agent-tree,"agent tree, flame graph, visualization, 编排",2026-12-19,seed
+26,AI 界面,数字里程表贯穿数据展示,成本 / 延迟 / 百分比统一用 0–9 数字条滚动显示,一致的数字动效语言,affectui,https://www.affectui.com/components/model-cascade,"odometer, cost, latency, 数字里程表",2026-12-19,seed
+27,AI 界面,把 AI 自主度做成可拖动阈值,Confidence Gate / Autonomy Dial：阈值线可拖动，两侧数量实时变化,抽象参数变成可感知的控件,affectui,https://www.affectui.com/components/confidence-gate,"confidence, threshold, autonomy, drag, 阈值",2026-12-19,seed
+28,AI 界面,引用与来源双向联动,悬停引用高亮对应句子与来源卡；悬停句子也高亮引用,可信度来自可验证,kobra,https://kobra.systems/components/streaming-text,"citation, source, answer, 引用",2026-12-19,seed
+29,AI 界面,Context meter,把 token 用量做成进度表（175.6K / 200K），常驻在输入框附近,AI 产品的新 UI 模式,bencho,https://bencho.dev/blocks/context-meter,"context, token, meter, ai, 用量",2026-12-19,seed
+30,AI 界面,流式文字用词级 cross-blur,AI 回复逐词通过柔和 cross-blur 浮现；思考状态行先 shimmer 再换词,逐字硬出现显得机械,transitions,https://transitions.dev/studio.html?lib=streaming-text,"streaming, cross-blur, thinking, 流式",2026-12-19,seed
+31,AI 界面,Skeleton 晚淡入、快载不闪,骨架屏延迟淡入（约 150–200ms），加载快时不出现；骨架形状匹配真实内容,避免闪烁与布局跳变,affectui,https://www.affectui.com/components,"skeleton, loading, flash, 骨架屏",2026-12-19,seed
+32,图表,图表卡统一骨架,count-up 标题 + delta chip + 周期切换器；hover 某月时标题、图例、统计 tile 同步跟随,一眼读完趋势与明细,boardui,https://www.boardui.com/components/revenue-chart-card,"chart card, count up, delta, hover, 图表卡",2026-12-19,seed
+33,图表,环形 / 雷达 hover 隔离,悬停某环时其余环回落淡化，标题与对应 tile 跟随,避免多环同时高亮造成的噪音,boardui,https://www.boardui.com/components/radial-chart-card,"radial, hover, isolate, 环形图",2026-12-19,seed
+34,图表,同一数据两种表达,漏斗同时提供锥形 Funnel（pill 转化率）与 Stage Bars（pill 行 + tile 网格）,不同任务需要不同读法,boardui,https://www.boardui.com/components/funnel-chart-card,"funnel, dual view, 漏斗",2026-12-19,seed
+35,图表,风格变体做成一等公民,glow / gradient / hatch / dot / duotone / monospace 作为可选变体，而不是让用户拼 props,一致且可发现的视觉语言,evilcharts,https://evilcharts.com/docs,"chart, variants, glow, gradient, hatched, 变体",2026-12-19,seed
+36,图表,系列颜色编译为 CSS 变量,每个图表的颜色编译为局部 CSS 变量，明暗主题切换无需重渲染,避免闪烁与重绘,evilcharts,https://evilcharts.com/docs,"chart, css variables, theme, 主题",2026-12-19,seed
+37,图表,图表由部件组合,Grid / Legend / 第二个 Area 等作为部件组合，SVG 全在 DOM 可检查,可定制且可调试,evilcharts,https://evilcharts.com/docs,"chart, composable, svg, parts, 组合",2026-12-19,seed
+38,图表,Horizon chart 压缩多序列,14 条日序列折叠成紧凑行 + 同步十字线,多序列对比不拥挤,uiarc,https://uiarc.dev/components/blocks/horizon-chart,"horizon, time series, multi series, 时序",2026-12-19,seed
+39,着色器,Shader 三种交付,同一视觉提供 MP4 / 静帧 / 单文件零依赖组件三种形态；组件离屏自动暂停,设计师与开发者各取所需,scrolltide,https://www.scrolltide.co/shaders,"shader, mp4, component, offline pause, 交付",2026-12-19,seed
+40,着色器,按材质家族 × 配色矩阵组织,先按材质家族分类（Glass / Smoke / ASCII / Paper / Light / Pixel / Particles），再按配色成系列扩展,可成系列扩展而非一次性的特效,scrolltide,https://www.scrolltide.co/shaders,"shader, material family, palette, 材质家族",2026-12-19,seed
+41,着色器,多 pass 与 iChannel 反馈,Buffer A–D → Image，通过 iChannel 把其它 buffer 或上一帧作为纹理输入，实现反馈模拟、时域累积、流体与粒子,复杂效果的通用结构,shadertoy,https://www.shadertoy.com/view/XslGRr,"multipass, ichannel, feedback, 多 pass",2026-12-19,seed
+42,着色器,固定 uniform 契约,iResolution / iTime / iMouse / iChannel / iDate / iFrame + 单入口 mainImage，让任何 shader 即插即用,可移植性来自统一接口,shadertoy,https://www.shadertoy.com/view/Ms2SD1,"uniform, mainimage, contract, 接口",2026-12-19,seed
+43,着色器,着色器背景家族作为 Hero 底层,Raindrop / Cloud / Dither / Ribbon Gradient 作为 Hero 背景，用 props 调速调色,一次性给首屏「质感」,aceternity,https://ui.aceternity.com/components/raindrop-shader,"shader background, hero, props, 背景",2026-12-19,seed
+44,着色器,后处理组合,Three.js 常用后处理：UnrealBloom（泛光）、Godrays（体积光）、Outline（描边）、SSAO（环境光遮蔽）,后处理是「电影感」的主要来源,threejs,https://threejs.org/examples/webgl_postprocessing_unreal_bloom.html,"postprocessing, bloom, godrays, outline, ssao, 后处理",2026-12-19,seed
+45,着色器,WebGL 与 WebGPU 双版本,同一效果提供 webgl_ 与 webgpu_ 两个示例，便于对比渲染管线差异,迁移 WebGPU 时的参照,threejs,https://threejs.org/examples/,"webgl, webgpu, tsl, 示例",2026-12-19,seed
+46,布局,用间距分组而非分隔线,先用 16–24px 的间距区分相关内容，必要时再加 1px 分隔线,分隔线过多显得嘈杂,ui-skills,https://www.ui-skills.com/playbook/group-with-space-not-lines,"spacing, grouping, dividers, 分组",2026-12-19,seed
+47,布局,预留下一张的露出,横向滚动列表露出 16–32px 的下一项,让用户知道可以横滑,ui-skills,https://www.ui-skills.com/playbook/peek-the-next-scroll-item,"carousel, peek, scroll, 露出",2026-12-19,seed
+48,布局,为图片预留 aspect-ratio,图片容器设置 aspect-ratio，避免加载时布局跳动（CLS）,布局稳定,ui-skills,https://www.ui-skills.com/playbook/reserve-space-with-aspect-ratio,"aspect-ratio, cls, image, 占位",2026-12-19,seed
+49,排版,标题行高与字距,短标题行高约 1.1；大字号显示文字略收紧字距（-0.01em 到 -0.02em）,大字号需要光学修正,ui-skills,https://www.ui-skills.com/playbook/tighten-heading-line-height,"line-height, letter-spacing, heading, 标题",2026-12-19,seed
+50,排版,正文行宽 60–75 字符,正文每行 60–75 个字符（中文约 30–40 字）,过长行难回读,ui-skills,https://www.ui-skills.com/playbook/cap-line-length,"line length, measure, readability, 行宽",2026-12-19,seed
+51,排版,数字用 tabular-nums,表格与数据 UI 用 font-variant-numeric: tabular-nums 对齐数字,数字列不跳动,ui-skills,https://www.ui-skills.com/playbook/use-tabular-nums-for-data,"tabular-nums, numbers, align, 数字对齐",2026-12-19,seed
+52,排版,标签用句首大写与简洁文案,UI 标签用 sentence case；按钮文字说明结果而不是动作名,一致性且更易读,ui-skills,https://www.ui-skills.com/playbook/use-sentence-case-labels,"sentence case, labels, copy, 文案",2026-12-19,seed
+53,颜色,每个视图一个强调色,一个视图只用一个 accent，次级操作保持中性；品牌色只给链接与操作,强调色多了就没有强调,ui-skills,https://www.ui-skills.com/playbook/limit-accent-color-usage,"accent, brand color, emphasis, 强调色",2026-12-19,seed
+54,颜色,弱化文字也要可读,muted 文字对比度不低于 4.5:1（正文）/ 3:1（大字）,弱化不等于看不清,ui-skills,https://www.ui-skills.com/playbook/keep-secondary-text-readable,"contrast, muted text, wcag, 对比度",2026-12-19,seed
+55,颜色,永远不用颜色单独表达状态,状态同时配文字或图标（成功 / 警告 / 错误）,约 8% 男性有色觉障碍,ui-skills,https://www.ui-skills.com/playbook/pair-status-with-labels,"color alone, status, accessibility, 状态",2026-12-19,seed
+56,层级,用阴影表达层级、边框表达结构, elevation 用 shadow，结构分隔用 border,两种语义不要混用,ui-skills,https://www.ui-skills.com/playbook/use-shadow-for-elevation,"shadow, elevation, border, 层级",2026-12-19,seed
+57,层级,模态用纯色遮罩不用 blur,modal backdrop 用半透明纯色而非 backdrop-filter blur,全屏 blur 渲染成本高,ui-skills,https://www.ui-skills.com/playbook/use-solid-modal-scrims,"modal, backdrop, blur, performance, 遮罩",2026-12-19,seed
+58,组件,触控目标 ≥ 44px,按钮与控件触控目标至少 44×44px；相邻带边框控件间距约 12px,手指精度与误触,ui-skills,https://www.ui-skills.com/playbook/use-large-touch-targets,"touch target, 44px, spacing, 触控",2026-12-19,seed
+59,组件,嵌套元素圆角同心,内层圆角 = 外层圆角 − 内边距,视觉上圆角才「同心」,ui-skills,https://www.ui-skills.com/playbook/use-concentric-border-radius,"border radius, nested, concentric, 圆角",2026-12-19,seed
+60,组件,主按钮不要发光,主按钮靠对比与间距突出，不加 glow,发光让所有按钮都像「特效」,ui-skills,https://www.ui-skills.com/playbook/avoid-glow-primary-actions,"button, glow, primary, 主按钮",2026-12-19,seed
+61,组件,图标描边与字重匹配,2px 描边配 semibold 文字，1.5px 配 regular；默认用轮廓图标，激活态用填充,视觉重量一致,ui-skills,https://www.ui-skills.com/playbook/match-icon-stroke-weight,"icon, stroke, weight, 图标",2026-12-19,seed
+62,组件,全宽按钮留在页边距内,全宽按钮不贴屏幕边缘，保持左右页边距,贴边显得粗糙,ui-skills,https://www.ui-skills.com/playbook/inset-primary-actions,"button, full width, margins, 边距",2026-12-19,seed
+63,表单,每个字段有可见 label,用可见 label，不用 placeholder 充当唯一 label,placeholder 在输入后消失,ui-skills,https://www.ui-skills.com/playbook/label-every-form-field,"form, label, placeholder, 表单",2026-12-19,seed
+64,表单,错误显示在字段下方,每条校验错误直接放在对应字段下方,用户不用找哪条错了,ui-skills,https://www.ui-skills.com/playbook/show-errors-beside-fields,"form, error, validation, 错误",2026-12-19,seed
+65,表单,表单写成填空句,把联系表单写成一句话的填空（mad libs），字段即句子成分,降低填表心理成本,awwwards,https://www.awwwards.com/inspiration/contact-form-as-a-sentence-immersive-personal-portfolio,"form, mad libs, sentence, 填空句",2026-12-19,seed
+66,反馈,空状态给一个明确动作,空状态不只有解释，还要有一个主操作,用户知道下一步,ui-skills,https://www.ui-skills.com/playbook/give-empty-states-one-action,"empty state, action, 空状态",2026-12-19,seed
+67,反馈,骨架屏匹配真实内容,骨架屏形状匹配它替代的内容；能不用 spinner 就不用,避免布局跳变与闪烁,ui-skills,https://www.ui-skills.com/playbook/use-structural-skeletons,"skeleton, spinner, loading, 骨架屏",2026-12-19,seed
+68,反馈,破坏性操作先确认,删除数据或不可逆操作前弹确认,防错,ui-skills,https://www.ui-skills.com/playbook/confirm-destructive-actions,"destructive, confirm, 防错",2026-12-19,seed
+69,反馈,焦点可见,用 :focus-visible 保证键盘焦点清晰可见,键盘用户的导航依赖,ui-skills,https://www.ui-skills.com/playbook/show-visible-focus-rings,"focus-visible, keyboard, 焦点",2026-12-19,seed
+70,提示词,提示词按「对象 → 反馈 → 情绪」写,先定对象与场景，再逐项列出指针 / 拖拽 / 滚动的反馈，最后一句话收束情绪,结构化提示词避免 AI 味,scrolltide,https://www.scrolltide.co/templates,"prompt, structure, feedback, 提示词结构",2026-12-19,seed
+71,提示词,素材标题写成动作叙事,模式库条目标题写「触发 + 反馈」（A gherkin slice opens the menu / Boot: false becomes true）而非控件名,因果叙事更易迁移到新场景,awwwards,https://www.awwwards.com/elements/,"naming, narrative, elements, 命名",2026-12-19,seed
+72,提示词,动效命名公式,{App} {Element} {Effect} {Animation|Interaction}；帖子命名 {主题} + {控件} + {效果},机器可解析的命名直接生成结构化标签,60fps,https://60fps.design/shots/filter/new,"naming, taxonomy, motion, 命名",2026-12-19,seed
+73,提示词,五维正交标签,动效按 Element × Effect × Gesture × Pattern × App 五个维度打标签，同一 shot 可从任意维度切入,比单一分类更易检索,60fps,https://60fps.design/,"taxonomy, element, effect, gesture, pattern, 标签",2026-12-19,seed
+74,提示词,Chat / Plan / Build 三模式分层,讨论不改代码；计划先审阅；构建端到端并自验证,非专业用户需要可控的步骤,lovable,https://docs.lovable.dev/changelog,"chat, plan, build, modes, 模式",2026-12-19,seed
+75,提示词,指哪改哪,预览里选中元素、内联改文字、画标注，直接转为 prompt 上下文,比描述位置更可靠,lovable,https://lovable.dev/,"select, inline edit, annotate, context, 指哪改哪",2026-12-19,seed
+76,提示词,每条消息即一次任务并显示成本,聊天面板里每条消息显示 credit 成本（如「把按钮改灰」0.5、「加登录」1.2）,让用户对开销有感知,lovable,https://lovable.dev/,"credits, cost, task, 成本",2026-12-19,seed

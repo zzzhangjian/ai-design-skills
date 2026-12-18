@@ -1,0 +1,53 @@
+No,Name,Source,URL,Category,Technique,Stack,Keywords,Description,Access,Date Added
+1,Seascape — TDM,shadertoy,https://www.shadertoy.com/view/Ms2SD1,Ocean,raymarching + fbm 高度场 + 菲涅尔反射,GLSL ES / WebGL,"ocean, sea, raymarching, fbm, 海面",程序化海面与天空，raymarching 经典,免费注册查看源码,2026-12-19
+2,Clouds — iq,shadertoy,https://www.shadertoy.com/view/XslGRr,Clouds,体积 raymarching + fbm 噪声 + 光照步进,GLSL ES / WebGL,"clouds, volumetric, raymarching, fbm, 体积云",体积云 raymarching（2013）,免费注册查看源码,2026-12-19
+3,Elevated — iq,shadertoy,https://www.shadertoy.com/view/MdX3Rr,Terrain,raymarching 地形 + 距离雾,GLSL ES / WebGL,"terrain, elevated, raymarching, fog, 地形",4k demo 地形 raymarching,免费注册查看源码,2026-12-19
+4,Snail — iq,shadertoy,https://www.shadertoy.com/view/ld3Gz2,SDF,SDF 建模 + soft shadow + AO,GLSL ES / WebGL,"snail, sdf, modeling, soft shadow, ao, 建模",SDF 建模蜗牛,免费注册查看源码,2026-12-19
+5,Star Nest — Kali,shadertoy,https://www.shadertoy.com/view/XlfGRj,Fractal,体积分形（star nest）飞行,GLSL ES / WebGL,"star nest, nebula, fractal, space, 星云",星云体分形飞行（MIT 许可，可复用）,免费（MIT）,2026-12-19
+6,Fractal Cartoon — Kali,shadertoy,https://www.shadertoy.com/view/4djGz1,Fractal,分形地形 + 卡通着色,GLSL ES / WebGL,"fractal, cartoon, terrain, 分形",卡通分形地形，2013 年 Shader of the week,免费注册查看源码,2026-12-19
+7,Sirenian Dawn — stromoid,shadertoy,https://www.shadertoy.com/view/XsyGWV,Scene,VXAA + filmic 色调映射,GLSL ES / WebGL,"vxaa, filmic, tonemap, scene, 抗锯齿",VXAA + filmic 色调的场景,免费注册查看源码,2026-12-19
+8,Menger Journey — Syntopia,shadertoy,https://www.shadertoy.com/view/Mdf3z7,Fractal,Menger 分形 raymarching（教程）,GLSL ES / WebGL,"menger, fractal, raymarching, tutorial, 分形",Menger 分形 raymarching 教程,免费注册查看源码,2026-12-19
+9,Very fast procedural ocean,shadertoy,https://www.shadertoy.com/view/MdXyzX,Ocean,高性能程序化海面,GLSL ES / WebGL,"ocean, fast, procedural, 海面",高性能程序化海面,免费注册查看源码,2026-12-19
+10,Rainforest,shadertoy,https://www.shadertoy.com/view/4ttSWf,Scene,程序化雨林场景,GLSL ES / WebGL,"rainforest, procedural, scene, 雨林",程序化雨林场景,免费注册查看源码,2026-12-19
+11,sdSuperPrim — paniq,shadertoy,https://www.shadertoy.com/view/Xdy3Rm,SDF,SDF 图元展示,GLSL ES / WebGL,"sdf, primitives, 图元",SDF 图元展示,免费注册查看源码,2026-12-19
+12,Abstract Corridor,shadertoy,https://www.shadertoy.com/view/MlXSWX,Scene,抽象走廊 raymarching,GLSL ES / WebGL,"corridor, abstract, raymarching, 走廊",抽象走廊 raymarching,免费注册查看源码,2026-12-19
+13,webgl_postprocessing_unreal_bloom,threejs,https://threejs.org/examples/webgl_postprocessing_unreal_bloom.html,Postprocessing,UnrealBloomPass 泛光后处理,Three.js / WebGL,"bloom, postprocessing, glow, 泛光",UnrealBloomPass 泛光后处理,免费（MIT）,2026-12-19
+14,webgl_postprocessing_godrays,threejs,https://threejs.org/examples/webgl_postprocessing_godrays.html,Postprocessing,体积光 / 上帝光线,Three.js / WebGL,"godrays, volumetric light, postprocessing, 体积光",体积光 / 上帝光线,免费（MIT）,2026-12-19
+15,webgl_postprocessing_outline,threejs,https://threejs.org/examples/webgl_postprocessing_outline.html,Postprocessing,描边高亮,Three.js / WebGL,"outline, highlight, postprocessing, 描边",描边高亮,免费（MIT）,2026-12-19
+16,webgl_postprocessing_ssao,threejs,https://threejs.org/examples/webgl_postprocessing_ssao.html,Postprocessing,屏幕空间环境光遮蔽,Three.js / WebGL,"ssao, ambient occlusion, postprocessing, 环境光遮蔽",屏幕空间环境光遮蔽,免费（MIT）,2026-12-19
+17,webgl_shaders_ocean,threejs,https://threejs.org/examples/webgl_shaders_ocean.html,Shader,程序化海面着色器,Three.js / WebGL / GLSL,"ocean, shader, water, 海面",程序化海面着色器,免费（MIT）,2026-12-19
+18,webgl_shaders_sky,threejs,https://threejs.org/examples/webgl_shaders_sky.html,Shader,大气散射天空,Three.js / WebGL / GLSL,"sky, atmospheric scattering, shader, 天空",大气散射天空,免费（MIT）,2026-12-19
+19,webgl_animation_skinning_blending,threejs,https://threejs.org/examples/webgl_animation_skinning_blending.html,Animation,骨骼动画混合,Three.js / WebGL,"skinning, animation, blending, 骨骼动画",骨骼动画混合,免费（MIT）,2026-12-19
+20,webgl_geometry_minecraft,threejs,https://threejs.org/examples/webgl_geometry_minecraft.html,Geometry,体素地形生成,Three.js / WebGL,"voxel, minecraft, terrain, 体素",体素地形生成,免费（MIT）,2026-12-19
+21,webgl_interactive_voxelpainter,threejs,https://threejs.org/examples/webgl_interactive_voxelpainter.html,Interaction,体素绘画交互,Three.js / WebGL,"voxel, painter, interactive, 体素绘画",体素绘画交互,免费（MIT）,2026-12-19
+22,webgl_loader_gltf,threejs,https://threejs.org/examples/webgl_loader_gltf.html,Loader,glTF 模型加载,Three.js / WebGL,"gltf, loader, model, 模型加载",glTF 模型加载,免费（MIT）,2026-12-19
+23,webgl_loader_gltf_transmission,threejs,https://threejs.org/examples/webgl_loader_gltf_transmission.html,Material,透射玻璃材质,Three.js / WebGL,"transmission, glass, material, gltf, 玻璃",透射玻璃材质,免费（MIT）,2026-12-19
+24,webgl_points_waves,threejs,https://threejs.org/examples/webgl_points_waves.html,Particles,粒子波浪,Three.js / WebGL,"points, waves, particles, 粒子波浪",粒子波浪,免费（MIT）,2026-12-19
+25,webxr_vr_handinput,threejs,https://threejs.org/examples/webxr_vr_handinput.html,WebXR,VR 手部输入,Three.js / WebXR,"webxr, vr, hand input, 手部输入",VR 手部输入,免费（MIT）,2026-12-19
+26,webgpu_tsl_vfx_tornado,threejs,https://threejs.org/examples/webgpu_tsl_vfx_tornado.html,WebGPU / TSL,TSL 计算着色器粒子龙卷,Three.js / WebGPU / TSL,"webgpu, tsl, tornado, particles, compute, 龙卷",TSL 计算着色器粒子龙卷,免费（MIT）,2026-12-19
+27,webgpu_volume_cloud,threejs,https://threejs.org/examples/webgpu_volume_cloud.html,WebGPU,体积云,Three.js / WebGPU,"webgpu, volume, cloud, 体积云",体积云,免费（MIT）,2026-12-19
+28,css3d_periodictable,threejs,https://threejs.org/examples/css3d_periodictable.html,CSS3D,CSS3D 周期表,Three.js / CSS3D,"css3d, periodic table, css 3d, 周期表",CSS3D 周期表,免费（MIT）,2026-12-19
+29,Glass Drops,scrolltide,https://www.scrolltide.co/shaders,Shader · Glass,Glass 材质家族,WebGL / GLSL（单文件 React 组件）,"glass, drops, shader, background, 玻璃",Glass 家族着色器，可作 Hero 背景,部分付费（MP4 / 静帧 / 组件）,2026-12-19
+30,Flat Tide,scrolltide,https://www.scrolltide.co/shaders,Shader · Solid,Solid 材质家族,WebGL / GLSL,"solid, tide, shader, background",Solid 家族着色器,部分付费,2026-12-19
+31,Nebula Band,scrolltide,https://www.scrolltide.co/shaders,Shader · Smoke,Smoke 材质家族,WebGL / GLSL,"smoke, nebula, shader, background, 烟雾",Smoke 家族着色器,部分付费,2026-12-19
+32,Block Swell,scrolltide,https://www.scrolltide.co/shaders,Shader · Solid,Solid 材质家族,WebGL / GLSL,"solid, block, swell, shader",Solid 家族着色器,部分付费,2026-12-19
+33,ASCII Torus,scrolltide,https://www.scrolltide.co/shaders,Shader · ASCII,ASCII 字符渲染,WebGL / GLSL / Canvas 2D,"ascii, torus, characters, 字符",ASCII 家族：用字符渲染 3D 环面,部分付费,2026-12-19
+34,Paper Canyon,scrolltide,https://www.scrolltide.co/shaders,Shader · Paper,Paper 材质家族,WebGL / GLSL,"paper, canyon, shader, 纸",Paper 家族着色器,部分付费,2026-12-19
+35,First Light,scrolltide,https://www.scrolltide.co/shaders,Shader · Light,Light 材质家族,WebGL / GLSL,"light, first light, shader, 光",Light 家族着色器,部分付费,2026-12-19
+36,Pixel Current,scrolltide,https://www.scrolltide.co/shaders,Shader · Pixel,Pixel 材质家族,WebGL / GLSL,"pixel, current, shader, 像素",Pixel 家族着色器,部分付费,2026-12-19
+37,Particle Galaxy,scrolltide,https://www.scrolltide.co/shaders,Shader · Particles,Particles 材质家族,WebGL / GLSL,"particles, galaxy, shader, 粒子",Particles 家族着色器,部分付费,2026-12-19
+38,Type Well,scrolltide,https://www.scrolltide.co/shaders,Shader · ASCII,ASCII 文字,WebGL / GLSL,"ascii, type, text, shader, 文字",ASCII 家族：文字着色器,部分付费,2026-12-19
+39,Glass Bars,scrolltide,https://www.scrolltide.co/shaders,Shader · Glass,Glass 材质家族,WebGL / GLSL,"glass, bars, shader, 玻璃条",Glass 家族着色器,部分付费,2026-12-19
+40,Two Smokes,scrolltide,https://www.scrolltide.co/shaders,Shader · Smoke,Smoke 材质家族,WebGL / GLSL,"smoke, two, shader, 烟",Smoke 家族着色器,部分付费,2026-12-19
+41,Shader Animation,21st-dev,https://21st.dev/@designali-in/components/shader-animation,Background,着色器动态背景,React + Tailwind + WebGL / GLSL,"shader, animation, background, 着色器背景",着色器动态背景，作为 Hero 底层；安装：21st add designali-in/shader-animation,免费注册,2026-12-19
+42,Animated Shader,21st-dev,https://21st.dev/community/components,Background,着色器动画,React + Tailwind + WebGL / GLSL,"shader, animated, background, 着色器",Hero 着色器背景家族之一（Deep link 待补）；安装：21st add <user>/animated-shader,免费注册,2026-12-19
+43,Dotted Surface,21st-dev,https://21st.dev/community/components,Background,点阵表面,React + Tailwind + WebGL / GLSL,"dotted, surface, points, shader, 点阵",Hero 着色器背景家族之一（Deep link 待补）；安装：21st add <user>/dotted-surface,免费注册,2026-12-19
+44,Wireframe Dotted Globe,21st-dev,https://21st.dev/community/components,Background,线框点阵地球,React + Tailwind + WebGL / GLSL,"wireframe, globe, dotted, shader, 地球",Hero 着色器背景家族之一（Deep link 待补）；安装：21st add <user>/wireframe-dotted-globe,免费注册,2026-12-19
+45,Liquid Shader,21st-dev,https://21st.dev/community/components,Background,液态着色器,React + Tailwind + WebGL / GLSL,"liquid, shader, background, 液态",Hero 着色器背景家族之一（Deep link 待补）；安装：21st add <user>/liquid-shader,免费注册,2026-12-19
+46,Raindrop Shader,aceternity,https://ui.aceternity.com/components/raindrop-shader,Background,雨滴在玻璃上生成、合并、滑落,React + Tailwind + WebGL,"raindrop, rain, glass, shader, 雨滴",雨滴在玻璃上生成、合并、滑落；可按 props 调速调色；安装：npx shadcn@latest add @aceternity/raindrop-shader,免费（MIT）,2026-12-19
+47,Cloud Shader,aceternity,https://ui.aceternity.com/components,Background,云层着色器背景,React + Tailwind + WebGL,"cloud, shader, background, 云",Shaders 家族背景之一；安装：npx shadcn@latest add @aceternity/cloud,免费（MIT）,2026-12-19
+48,Dither Shader,aceternity,https://ui.aceternity.com/components,Background,抖动着色器背景,React + Tailwind + WebGL,"dither, shader, background, 抖动",Shaders 家族背景之一；安装：npx shadcn@latest add @aceternity/dither,免费（MIT）,2026-12-19
+49,Ribbon Gradient Shader,aceternity,https://ui.aceternity.com/components,Background,丝带渐变着色器背景,React + Tailwind + WebGL,"ribbon, gradient, shader, background, 丝带渐变",Shaders 家族背景之一；安装：npx shadcn@latest add @aceternity/ribbon-gradient,免费（MIT）,2026-12-19
+50,Dither,magicui,https://magicui.design/docs/components/dither,Effect,抖动像素化效果,React + Tailwind + WebGL / Canvas,"dither, pixel, shader, 抖动, 像素化",抖动像素化效果（New）；安装：pnpm dlx shadcn@latest add @magicui/dither,开源（MIT）,2026-12-19
+51,Meteors,magicui,https://magicui.design/docs/components/meteors,Background,流星背景,React + Tailwind + Motion,"meteors, background, particles, 流星",流星背景；安装：pnpm dlx shadcn@latest add @magicui/meteors,开源（MIT）,2026-12-19
+52,Halftone Dots,kobra,https://kobra.systems/components/halftone-dots,Effect,图像重建为点阵场（半调）,React + Tailwind + Base UI,"halftone, dots, image, effect, 半调, 点阵",图像重建为点阵场；安装：npx shadcn@latest add @kobra/halftone-dots,免费（个人使用）,2026-12-19

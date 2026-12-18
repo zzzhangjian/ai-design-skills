@@ -1,0 +1,542 @@
+{
+  "version": 1,
+  "updated": "2026-12-19",
+  "notes": [
+    "feeds 为空数组表示没有机器可读源，需要 agent 在每日流程中浏览 daily_url / agent_pages 后用 evolve.py add 写入 inbox。",
+    "pattern 是应用在 sitemap URL 上的正则，用来只保留内容页、排除本地化与导航页。",
+    "priority 越小越先处理；agent 每日浏览的来源按 priority 轮换，建议每天不超过 6 个。",
+    "所有来源仅保存链接、名称与一句话描述用于参考；不要复制受版权保护的内容或代码。",
+    "title_exclude 是应用在条目标题上的正则，用来过滤 GitHub commits 源里的依赖升级等噪音。"
+  ],
+  "sources": [
+    {
+      "id": "awwwards",
+      "name": "Awwwards",
+      "url": "https://www.awwwards.com/",
+      "kind": [
+        "inspiration",
+        "patterns"
+      ],
+      "tags": [
+        "inspiration",
+        "award",
+        "web-design"
+      ],
+      "item_kind": "site",
+      "priority": 1,
+      "cadence": "每日 Site of the Day，Elements 持续新增",
+      "daily_url": "https://www.awwwards.com/websites/sites_of_the_day/",
+      "feeds": [
+        {
+          "type": "rss",
+          "url": "https://www.awwwards.com/feed/"
+        }
+      ],
+      "agent_pages": [
+        "https://www.awwwards.com/elements/",
+        "https://www.awwwards.com/elements/?page=2"
+      ],
+      "extract": "RSS：Site of the Day 的站点名、作者、日期、链接。Elements：46 类 UI 模式（Menu、Mouse Interaction、Loading、Scroll、Forms、Transition 等）的最新示例，记录模式名、站点、一句话动作描述"
+    },
+    {
+      "id": "godly",
+      "name": "Recent（原 Godly）",
+      "url": "https://recent.design",
+      "kind": [
+        "inspiration",
+        "motion"
+      ],
+      "tags": [
+        "inspiration",
+        "motion",
+        "gallery"
+      ],
+      "item_kind": "site",
+      "priority": 2,
+      "cadence": "近每日更新（sitemap lastmod 几乎每天多条）",
+      "daily_url": "https://recent.design/",
+      "feeds": [
+        {
+          "type": "sitemap",
+          "url": "https://recent.design/sitemap.xml",
+          "pattern": "^https://recent\\.design/i/"
+        }
+      ],
+      "agent_pages": [
+        "https://recent.design/websites"
+      ],
+      "extract": "新帖子的「{主题/品牌} + {控件} + {效果}」命名、作者、品牌方、一句话效果描述；网站类帖子记录站点与风格关键词。robots 声明 ai-train=no、use=reference，只存链接与描述"
+    },
+    {
+      "id": "scrolltide",
+      "name": "Scrolltide",
+      "url": "https://www.scrolltide.co",
+      "kind": [
+        "prompt-library",
+        "templates",
+        "components",
+        "shaders"
+      ],
+      "tags": [
+        "prompt",
+        "template",
+        "scroll-driven",
+        "cinematic"
+      ],
+      "item_kind": "template",
+      "priority": 3,
+      "cadence": "每周五 fresh drops",
+      "daily_url": "https://www.scrolltide.co/templates",
+      "feeds": [
+        {
+          "type": "sitemap",
+          "url": "https://www.scrolltide.co/sitemap.xml",
+          "pattern": "^https://www\\.scrolltide\\.co/(templates|components|sections|ui|shaders)/[^/]+$"
+        }
+      ],
+      "agent_pages": [
+        "https://www.scrolltide.co/components",
+        "https://www.scrolltide.co/shaders",
+        "https://www.scrolltide.co/sections",
+        "https://www.scrolltide.co/ui"
+      ],
+      "extract": "新模板 / 组件 / 区块 / 着色器的名称、分类标签、一句话描述、Free/Premium；提示词卡的结构（对象与场景 → 指针 / 拖拽 / 滚动反馈 → 收束情绪）。技术栈：React、Next.js、Tailwind、Framer Motion、GSAP、Three.js、WebGL、Lenis"
+    },
+    {
+      "id": "60fps",
+      "name": "60fps.design",
+      "url": "https://60fps.design",
+      "kind": [
+        "motion",
+        "inspiration"
+      ],
+      "tags": [
+        "motion",
+        "ios",
+        "interaction"
+      ],
+      "item_kind": "motion",
+      "priority": 4,
+      "cadence": "Weekly updates（shot 连续编号，最新 #2193）",
+      "daily_url": "https://60fps.design/shots/filter/new",
+      "feeds": [
+        {
+          "type": "sitemap",
+          "url": "https://60fps.design/sitemap.xml",
+          "pattern": "^https://60fps\\.design/(shots/(?!watch$|filter$)[^/]+|motion/[^/]+|snippets/[^/]+)$"
+        }
+      ],
+      "agent_pages": [
+        "https://60fps.design/shots/filter/new",
+        "https://60fps.design/motion"
+      ],
+      "extract": "新 shot 的「{App} {Element} {Effect} {Animation|Interaction}」命名，并映射到五维标签：Gestures（15）/ Patterns（39）/ Effects（27）/ Elements（32）/ Categories（24）。sitemap 无 lastmod，脚本用基线对比检测新 URL"
+    },
+    {
+      "id": "21st-dev",
+      "name": "21st.dev",
+      "url": "https://21st.dev",
+      "kind": [
+        "components",
+        "prompts"
+      ],
+      "tags": [
+        "component",
+        "react",
+        "tailwind"
+      ],
+      "item_kind": "component",
+      "priority": 5,
+      "cadence": "Newest 持续新增；Top today 每日重排",
+      "daily_url": "https://21st.dev/community/components/newest",
+      "feeds": [
+        {
+          "type": "sitemap",
+          "url": "https://21st.dev/sitemap.xml",
+          "pattern": "^https://21st\\.dev/@[^/]+/[^/]+/[^/]+$"
+        }
+      ],
+      "agent_pages": [
+        "https://21st.dev/community/components/newest",
+        "https://21st.dev/community/components/popular"
+      ],
+      "extract": "Top today / New & noteworthy / Newest 组件：名称、作者、分类（Heroes、AI chats、Buttons、Pricing、Dashboards、Shaders…）、一句话效果、安装命令 21st add <user>/<name>。12,000+ 社区组件，React + Tailwind + shadcn 约定"
+    },
+    {
+      "id": "aceternity",
+      "name": "Aceternity UI",
+      "url": "https://ui.aceternity.com",
+      "kind": [
+        "components",
+        "blocks"
+      ],
+      "tags": [
+        "component",
+        "react",
+        "tailwind",
+        "framer-motion"
+      ],
+      "item_kind": "component",
+      "priority": 6,
+      "cadence": "有 Changelog；sitemap changefreq weekly",
+      "daily_url": "https://ui.aceternity.com/changelog",
+      "feeds": [
+        {
+          "type": "sitemap",
+          "url": "https://ui.aceternity.com/sitemap.xml",
+          "pattern": "^https://ui\\.aceternity\\.com/(components|blocks|templates|pages|interactions)/"
+        }
+      ],
+      "agent_pages": [
+        "https://ui.aceternity.com/changelog",
+        "https://ui.aceternity.com/components"
+      ],
+      "extract": "新组件 / blocks（Hero Sections、Feature Sections、Backgrounds、Bento Grids、Navbars、Pricing、CTA、Login…）：名称、分类、一句话效果、安装 npx shadcn@latest add @aceternity/<name>、Free(MIT) / All-Access"
+    },
+    {
+      "id": "magicui",
+      "name": "Magic UI",
+      "url": "https://magicui.design",
+      "kind": [
+        "components"
+      ],
+      "tags": [
+        "component",
+        "react",
+        "tailwind",
+        "mit"
+      ],
+      "item_kind": "component",
+      "priority": 7,
+      "cadence": "GitHub 持续提交；多个组件带 New 标",
+      "daily_url": "https://magicui.design/docs/components",
+      "feeds": [
+        {
+          "type": "atom",
+          "url": "https://github.com/magicuidesign/magicui/commits/main.atom",
+          "title_exclude": "^(build|chore|ci|test)(\\([^)]*\\))?:"
+        }
+      ],
+      "agent_pages": [
+        "https://magicui.design/docs/components"
+      ],
+      "extract": "Atom 为提交记录，据此判断有更新的组件，再访问文档页补全：名称、分类（Special Effects、Animations、Text Animations、Backgrounds、Device Mocks…）、一句话效果、安装 pnpm dlx shadcn@latest add @magicui/<name>。MIT 开源，150+ 组件"
+    },
+    {
+      "id": "threejs",
+      "name": "Three.js",
+      "url": "https://threejs.org",
+      "kind": [
+        "3d",
+        "tool"
+      ],
+      "tags": [
+        "3d",
+        "webgl",
+        "webgpu"
+      ],
+      "item_kind": "release",
+      "priority": 8,
+      "cadence": "约月更（releases.atom 最新 r187）",
+      "daily_url": "https://threejs.org/",
+      "feeds": [
+        {
+          "type": "atom",
+          "url": "https://github.com/mrdoob/three.js/releases.atom"
+        }
+      ],
+      "agent_pages": [
+        "https://threejs.org/",
+        "https://threejs.org/examples/"
+      ],
+      "extract": "新版本号与变更要点；首页项目墙（按推文时间倒序）的新精选项目；examples 的 621 个示例按 webgl / webgpu / webxr / postprocessing / tsl / physics 分类，记录示例名与效果"
+    },
+    {
+      "id": "shadertoy",
+      "name": "Shadertoy",
+      "url": "https://www.shadertoy.com",
+      "kind": [
+        "shaders"
+      ],
+      "tags": [
+        "shader",
+        "glsl",
+        "webgl"
+      ],
+      "item_kind": "shader",
+      "priority": 9,
+      "cadence": "社区持续投稿；每周 Shader of the week",
+      "daily_url": "https://www.shadertoy.com/results?query=&sort=newest",
+      "feeds": [],
+      "agent_pages": [
+        "https://www.shadertoy.com/results?query=&sort=newest",
+        "https://www.shadertoy.com/playlist/featured"
+      ],
+      "extract": "需要浏览器（curl 被 Cloudflare 拦截，API 需 key）。记录 shader 名、作者、效果（raymarching / 体积云 / SDF / fbm 地形 / 流体 / 粒子）、链接 https://www.shadertoy.com/view/<id>，以及多 pass 结构（Buffer A–D → Image）与 iChannel 用法"
+    },
+    {
+      "id": "lovable",
+      "name": "Lovable",
+      "url": "https://lovable.dev",
+      "kind": [
+        "builder",
+        "templates"
+      ],
+      "tags": [
+        "app-builder",
+        "template",
+        "react",
+        "supabase"
+      ],
+      "item_kind": "template",
+      "priority": 10,
+      "cadence": "持续更新；sitemap lastmod 2026-12-17",
+      "daily_url": "https://lovable.dev/templates",
+      "feeds": [
+        {
+          "type": "sitemap",
+          "url": "https://lovable.dev/sitemap.xml",
+          "pattern": "^https://lovable\\.dev/templates/(apps|websites)/[^/]+/[^/]+$"
+        }
+      ],
+      "agent_pages": [
+        "https://lovable.dev/templates",
+        "https://docs.lovable.dev/changelog"
+      ],
+      "extract": "新模板（227 个；SaaS、Internal Tools、Portfolio、Ecommerce、Landing Page…）：名称、分类、一句话描述；docs changelog 的新功能（Chat / Plan / Build 模式、指哪改哪、Drafts、GitHub sync）。技术栈 React + Vite / TanStack Start + 内置 Supabase 后端"
+    },
+    {
+      "id": "boardui",
+      "name": "Board UI",
+      "url": "https://www.boardui.com",
+      "kind": [
+        "components",
+        "dashboard",
+        "charts"
+      ],
+      "tags": [
+        "component",
+        "dashboard",
+        "chart",
+        "react"
+      ],
+      "item_kind": "component",
+      "priority": 11,
+      "cadence": "未知（有新组件公告）",
+      "daily_url": "https://www.boardui.com/components",
+      "feeds": [
+        {
+          "type": "sitemap",
+          "url": "https://www.boardui.com/sitemap.xml",
+          "pattern": "^https://www\\.boardui\\.com/(components|templates)/[^/]+$"
+        }
+      ],
+      "agent_pages": [
+        "https://www.boardui.com/components",
+        "https://www.boardui.com/templates"
+      ],
+      "extract": "新组件 / 模板（Base、Blocks、Charts、Generative UI、Templates）：名称、分类、一句话效果、安装 npx boardui@latest add <name>。110 组件，React 19 + Tailwind v4 + React Aria + TanStack Table + Recharts，免费层 MIT"
+    },
+    {
+      "id": "kobra",
+      "name": "Kobra",
+      "url": "https://kobra.systems",
+      "kind": [
+        "components"
+      ],
+      "tags": [
+        "component",
+        "react",
+        "tailwind",
+        "sound"
+      ],
+      "item_kind": "component",
+      "priority": 12,
+      "cadence": "sitemap lastmod 最近 2026-12-08",
+      "daily_url": "https://kobra.systems/components",
+      "feeds": [
+        {
+          "type": "sitemap",
+          "url": "https://kobra.systems/sitemap.xml",
+          "pattern": "^https://kobra\\.systems/components/[^/]+$"
+        }
+      ],
+      "agent_pages": [
+        "https://kobra.systems/components",
+        "https://kobra.systems/llms.txt"
+      ],
+      "extract": "新组件（Free、Generative UI、Agents、Content、Form controls、Selection、Layout、Navigation、Overlays、Feedback）：名称、分类、一句话隐喻（liquid handle、tilts to the pointer）、Free / Pro。120+ 组件，React + Tailwind + Base UI，含界面音效层"
+    },
+    {
+      "id": "uiarc",
+      "name": "Arc UI",
+      "url": "https://uiarc.dev",
+      "kind": [
+        "components",
+        "blocks",
+        "charts"
+      ],
+      "tags": [
+        "component",
+        "react",
+        "motion",
+        "d3"
+      ],
+      "item_kind": "component",
+      "priority": 13,
+      "cadence": "首页 daily、templates weekly",
+      "daily_url": "https://uiarc.dev/components/button",
+      "feeds": [
+        {
+          "type": "sitemap",
+          "url": "https://uiarc.dev/sitemap.xml",
+          "pattern": "^https://uiarc\\.dev/components/(blocks/)?[^/]+$"
+        }
+      ],
+      "agent_pages": [
+        "https://uiarc.dev/llms.txt",
+        "https://uiarc.dev/pro"
+      ],
+      "extract": "新组件 / blocks / screens：名称、Free / Pro、一句话效果，以及文档里写明的动效参数（press scale 0.97、label crossfade + blur、reduced-motion 降级）。269 动效组件 + 138 blocks，React + Next.js + shadcn registry + motion + d3"
+    },
+    {
+      "id": "evilcharts",
+      "name": "Evil Charts",
+      "url": "https://evilcharts.com",
+      "kind": [
+        "charts"
+      ],
+      "tags": [
+        "chart",
+        "react",
+        "recharts",
+        "echarts"
+      ],
+      "item_kind": "chart",
+      "priority": 14,
+      "cadence": "未知（文档页持续增加）",
+      "daily_url": "https://evilcharts.com/docs",
+      "feeds": [
+        {
+          "type": "sitemap",
+          "url": "https://evilcharts.com/sitemap.xml",
+          "pattern": "^https://evilcharts\\.com/docs/(recharts|echarts)/[a-z]+-chart/"
+        }
+      ],
+      "agent_pages": [
+        "https://evilcharts.com/llms.txt"
+      ],
+      "extract": "新图表类型或视觉变体（glow、gradient、hatched、duotone、dotted、dashed、monospace、grid）：名称、图表类型、视觉变体、安装 npx shadcn@latest add @evilcharts/<component>。MIT 开源，Recharts + ECharts 双引擎"
+    },
+    {
+      "id": "transitions",
+      "name": "Transitions.dev",
+      "url": "https://transitions.dev",
+      "kind": [
+        "motion"
+      ],
+      "tags": [
+        "motion",
+        "css",
+        "transition"
+      ],
+      "item_kind": "motion",
+      "priority": 15,
+      "cadence": "未知（订阅期内持续新增）",
+      "daily_url": "https://transitions.dev/library.html",
+      "feeds": [],
+      "agent_pages": [
+        "https://transitions.dev/library.html",
+        "https://transitions.dev/community.html"
+      ],
+      "extract": "需要浏览器。记录动效名、触发（hover / click / open-close / enter-exit / loading）、技法（非对称进出场、同表面 morph、3D 滚筒数字、cross-blur）、Free / Pro。48+ transitions，核心 CSS 为 MIT"
+    },
+    {
+      "id": "beui",
+      "name": "BeUI",
+      "url": "https://beui.dev",
+      "kind": [
+        "components",
+        "motion"
+      ],
+      "tags": [
+        "component",
+        "react",
+        "framer-motion",
+        "react-native"
+      ],
+      "item_kind": "component",
+      "priority": 16,
+      "cadence": "New 标持续出现（Animated Toast Stack、Liquid Action Menu）",
+      "daily_url": "https://beui.dev/components/motion",
+      "feeds": [],
+      "agent_pages": [
+        "https://beui.dev/components/motion",
+        "https://beui.dev/components"
+      ],
+      "extract": "记录带 New 标的组件：名称、分类（motion / blocks / micro-interactions / agents / react-native）、一句话效果、声音或键盘支持、安装 npx shadcn@latest add @beui/<name>。244 React + 89 React Native 组件，MIT"
+    },
+    {
+      "id": "affectui",
+      "name": "Affect UI",
+      "url": "https://www.affectui.com",
+      "kind": [
+        "components",
+        "dashboard",
+        "motion"
+      ],
+      "tags": [
+        "component",
+        "ai-ui",
+        "agent-ui",
+        "css-variables"
+      ],
+      "item_kind": "component",
+      "priority": 17,
+      "cadence": "sitemap lastmod 近乎每日",
+      "daily_url": "https://www.affectui.com/components",
+      "feeds": [
+        {
+          "type": "sitemap",
+          "url": "https://www.affectui.com/sitemap.xml",
+          "pattern": "^https://www\\.affectui\\.com/(components|screens|blocks|motion|illustrations)/[^/]+$"
+        }
+      ],
+      "agent_pages": [
+        "https://www.affectui.com/llms.txt"
+      ],
+      "extract": "新组件（AI 基元、Agent 可视化、表单、Screens）：名称、分类、一句话效果、Free / Pro、安装 npx shadcn@latest add @affectui/<slug>。318 条，React 19 + 纯 CSS 变量零依赖，75 免费 MIT"
+    },
+    {
+      "id": "bencho",
+      "name": "Bencho",
+      "url": "https://bencho.dev",
+      "kind": [
+        "components",
+        "motion"
+      ],
+      "tags": [
+        "component",
+        "react",
+        "framer-motion",
+        "sound"
+      ],
+      "item_kind": "component",
+      "priority": 18,
+      "cadence": "finds 每周、blocks 每月（sitemap changefreq）",
+      "daily_url": "https://bencho.dev/blocks",
+      "feeds": [
+        {
+          "type": "sitemap",
+          "url": "https://bencho.dev/sitemap.xml",
+          "pattern": "^https://bencho\\.dev/(blocks|finds)/[^/]+$"
+        }
+      ],
+      "agent_pages": [
+        "https://bencho.dev/llms.txt",
+        "https://bencho.dev/finds"
+      ],
+      "extract": "新 blocks / finds：名称、一句话物理隐喻（Slingshot、Wake slider、Liquid toggle）、Free / Pro。203 区块免费 MIT，Pro 200+ 区块 + 200 UI 音效，React + Framer Motion"
+    }
+  ]
+}

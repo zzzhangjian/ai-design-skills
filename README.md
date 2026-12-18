@@ -8,7 +8,7 @@ A collection of agent skills for UI/UX design and optimization, built for fronte
 
 ## 这是什么
 
-AI Design Skills 是一组遵循 `SKILL.md` 格式、可被 Claude Code、Factory Droid 等 AI 编码助手直接调用的技能包。每个技能是一个独立的目录，里面写清楚了"何时使用、按什么流程执行、输出什么"，以及可选的参考资料和脚本。
+AI Design Skills 是一组遵循 `SKILL.md` 格式、可被 Claude Code、Codex、OpenCode、Grok、Trae、WorkBuddy、DeepSeek Harness、Factory Droid 等 AI 工具直接调用的技能包。每个技能是一个独立的目录，里面写清楚了"何时使用、按什么流程执行、输出什么"，以及可选的参考资料和脚本。
 
 安装后，你只需要用自然语言提出设计需求，AI 就会按照技能中沉淀的专业流程来完成设计与优化，而不必每次都从零描述该怎么做。
 
@@ -32,6 +32,7 @@ AI Design Skills 是一组遵循 `SKILL.md` 格式、可被 Claude Code、Factor
 |---|---|---|
 | [`ui-ux-design`](./skills/ui-ux-design/SKILL.md) | 从需求出发设计新界面或重构现有界面：信息架构 → 线框 → 视觉方案 → 组件状态 → 设计 token | "帮我设计一个记账 App 的首页" |
 | [`ui-ux-review`](./skills/ui-ux-review/SKILL.md) | 评审截图、代码或线上页面，按 P0–P3 输出可执行的优化清单，确认后可直接修复 | "帮我看看这个登录页哪里可以优化" |
+| [`design-evolution`](./skills/design-evolution/SKILL.md) | 每日从 18 个设计站点（Awwwards、Recent/Godly、60fps.design、Scrolltide、21st.dev、Aceternity、Magic UI、Three.js、Shadertoy 等）增量抓取灵感与技法，本地知识库越用越厚；设计前检索可直接借鉴的手法 | "更新设计知识库，出今日日报" |
 
 ### Roadmap
 
@@ -63,8 +64,15 @@ ai-design-skills/
 │   ├── README.md              # 技能索引
 │   ├── ui-ux-design/
 │   │   └── SKILL.md
-│   └── ui-ux-review/
-│       └── SKILL.md
+│   ├── ui-ux-review/
+│   │   └── SKILL.md
+│   ├── design-evolution/      # 每日增量自进化设计知识库
+│   │   ├── SKILL.md
+│   │   ├── sources.json       # 18 个来源注册表（feed / 抓取方式 / 提取字段）
+│   │   ├── references/        # 每日流程、内容提取指南
+│   │   ├── scripts/           # search.py 检索 / evolve.py 增量与维护
+│   │   └── data/              # 本地知识库 CSV（运行后持续增长）
+│   └── ...
 └── templates/
     └── skill/                 # 新技能模板
         └── SKILL.md
@@ -76,7 +84,8 @@ ai-design-skills/
 skills/<skill-name>/
 ├── SKILL.md       # 必填：frontmatter（name、description）+ 执行说明
 ├── references/    # 可选：按需加载的参考资料（规范、模式库、案例）
-├── scripts/       # 可选：可执行脚本（校验、生成、转换）
+├── scripts/       # 可选：可执行脚本（校验、生成、检索）
+├── data/          # 可选：技能自带或运行产生的数据（如知识库 CSV）
 └── assets/        # 可选：模板、图片等静态资源
 ```
 
@@ -84,48 +93,93 @@ skills/<skill-name>/
 
 ### 前置要求
 
-- 已安装支持 `SKILL.md` 技能的 AI 工具，如 Claude Code、Factory Droid
+- 已安装支持 `SKILL.md` 技能的 AI 工具（见下表）
 - Git
+
+### 各工具的技能目录
+
+所有工具读取的都是同一个格式：**一个技能一个目录，目录里有 `SKILL.md`**。差别只在放在哪里：
+
+| 工具 | 用户级（所有项目可用） | 项目级（随仓库共享） | 调用方式 |
+|---|---|---|---|
+| Claude Code | `~/.claude/skills/` | `<项目>/.claude/skills/` | 按描述自动触发 |
+| Factory Droid | `~/.factory/skills/` | `<项目>/.factory/skills/` | 按描述自动触发 |
+| Codex（OpenAI） | `~/.agents/skills/` | `<项目根>/.agents/skills/`（从当前目录向上扫描到仓库根） | `$design-evolution`、`/skills` |
+| OpenCode | `~/.config/opencode/skills/`（兼容 `~/.claude/skills/`、`~/.agents/skills/`） | `.opencode/skills/`（兼容 `.claude/skills/`、`.agents/skills/`） | 按描述自动触发、`@design-evolution` |
+| Grok | `~/.grok/skills/`（自动兼容 `~/.claude/skills/`、`~/.agents/skills/`） | `<项目>/.grok/skills/`（自动兼容 `.claude/skills/`） | 自动触发、`/design-evolution` |
+| Trae 国内版 | `~/.trae-cn/skills/` | `<项目>/.trae/skills/`；`.agents/skills/` 需在设置中开启 | `/design-evolution` |
+| Trae 国际版 | `~/.trae/skills/` | 同上 | `/design-evolution` |
+| WorkBuddy | `~/.workbuddy/skills/` | `<项目>/.workbuddy/skills/` | 按描述自动触发、技能面板 |
+| DeepSeek Harness（dsh） | `~/.dsh/skills/`（兼容 `~/.agents/skills/`） | `<项目根>/.dsh/skills/`（兼容 `.agents/skills/`） | 自动触发、`/design-evolution` |
+
+> `~/.agents/skills/` 是多家共用的通用目录：Codex、DeepSeek Harness、OpenCode、Grok 都会读取它。只想装一份让多个工具可用时，优先装这里。
 
 ### 安装
 
-先将仓库克隆到本地（把地址替换为实际仓库地址）：
+先克隆仓库：
 
 ```bash
 git clone https://github.com/zzzhangjian/ai-design-skills.git
 cd ai-design-skills
 ```
 
-**方式一：安装到全局技能目录（所有项目可用）**
+**方式一：安装到用户级目录（所有项目可用）**
 
 ```bash
-# Claude Code
-cp -R skills/ui-ux-design skills/ui-ux-review ~/.claude/skills/
+# 每行任选其一执行；SKILLS 变量只是让命令短一点
+SKILLS="skills/ui-ux-design skills/ui-ux-review skills/design-evolution"
 
-# Factory Droid
-cp -R skills/ui-ux-design skills/ui-ux-review ~/.factory/skills/
+cp -R $SKILLS ~/.claude/skills/            # Claude Code
+cp -R $SKILLS ~/.factory/skills/           # Factory Droid
+cp -R $SKILLS ~/.agents/skills/            # Codex、DeepSeek Harness、OpenCode、Grok（通用目录）
+cp -R $SKILLS ~/.config/opencode/skills/   # OpenCode 原生目录
+cp -R $SKILLS ~/.grok/skills/              # Grok
+cp -R $SKILLS ~/.trae-cn/skills/           # Trae 国内版（国际版用 ~/.trae/skills/）
+cp -R $SKILLS ~/.workbuddy/skills/         # WorkBuddy
 ```
 
-> 想随时 `git pull` 获取更新？用符号链接代替复制，技能目录会跟随仓库更新：
->
-> ```bash
-> ln -s "$(pwd)/skills/ui-ux-design" ~/.claude/skills/ui-ux-design
-> ln -s "$(pwd)/skills/ui-ux-review" ~/.claude/skills/ui-ux-review
-> ```
+WorkBuddy 也可以不走命令行：打开 **专家·技能·连接器 → 技能 → 添加技能 → 上传技能**，把技能目录打包成 zip 导入即可。
 
-**方式二：安装到单个项目（随仓库共享给团队）**
+**方式二：符号链接安装（推荐，`git pull` 即完成更新）**
 
 ```bash
-cp -R skills/ui-ux-design skills/ui-ux-review <你的项目>/.claude/skills/
+for tool in ~/.claude/skills ~/.agents/skills; do
+  mkdir -p "$tool"
+  ln -s "$(pwd)/skills/design-evolution" "$tool/design-evolution"
+done
 ```
 
-**方式三：手动添加**
+把需要的技能和目录替换即可。符号链接对所有上表工具都有效（Codex、WorkBuddy、DeepSeek Harness 均明确支持跟随符号链接）。
 
-把需要的技能目录复制到你的工具对应的技能目录即可，无需构建步骤。其他支持 `SKILL.md` 格式的 Agent 工具同样适用。
+**方式三：安装到单个项目（随仓库共享给团队）**
+
+```bash
+# Claude Code / Grok / Trae / WorkBuddy / Factory Droid 用各自的项目目录，例如：
+cp -R skills/ui-ux-design <你的项目>/.claude/skills/
+# Codex / DeepSeek Harness / OpenCode 认 .agents（OpenCode 也认 .claude）：
+cp -R skills/design-evolution <你的项目>/.agents/skills/
+```
+
+**工具细节与注意事项**
+
+- **Claude Code**：全局或项目目录二选一即可；新会话自动扫描
+- **Codex**：0.176.0 起初始技能列表默认只显示名称，按名称匹配触发；也可用 `$design-evolution` 显式调用。若要恢复列表中的描述，在 `~/.codex/config.toml` 设 `omit_skill_descriptions = false`
+- **OpenCode**：技能 ID 取自目录名（`design-evolution`），与 frontmatter 的 name 无关；`@design-evolution` 手动加载
+- **Grok**：完全兼容 Claude Code，读取 `.claude/skills/` 与 `~/.agents/skills/` 无需任何配置
+- **Trae**：项目技能只加载可信目录；使用 `.agents/skills/` 需在 **设置 > 技能与命令 > 导入设置** 打开「启用 .agents 技能目录」；`<项目>/.trae/skills/` 与 `.agents/skills/` 重名时前者优先
+- **DeepSeek Harness**：目录按优先级扫描（项目 `.dsh` > 项目 `.agents` > `~/.dsh` > `~/.agents`），目录被监听、增删技能无需重启
+- **WorkBuddy**：技能开关在技能面板管理；市场/上传安装的技能与手动复制到 `~/.workbuddy/skills/` 的技能等效
+
+**design-evolution 的数据说明**
+
+知识库数据在技能目录的 `data/` 里，跟随安装位置走：
+
+- 复制安装：日常增量（fetch、learn、journal）写进工具目录里的那份副本
+- 符号链接安装：增量落在克隆目录中。建议定期 `git commit` 把你积累的知识库提交保存；`data/baselines/`（抓取基线缓存）与 `__pycache__/` 已被 `.gitignore` 排除
 
 ### 验证安装
 
-新开一个会话，直接描述设计需求（技能会根据描述自动触发），或询问"你有哪些与 UI/UX 相关的技能？"，确认 `ui-ux-design` 与 `ui-ux-review` 已被加载。
+新开一个会话，直接描述设计需求（技能会根据描述自动触发），或询问"你有哪些与 UI/UX 相关的技能？"，确认 `ui-ux-design`、`ui-ux-review` 与 `design-evolution` 已被加载。也可直接说「更新设计知识库，出今日设计日报」验证 design-evolution。
 
 ## 使用示例
 
@@ -144,6 +198,12 @@ cp -R skills/ui-ux-design skills/ui-ux-review <你的项目>/.claude/skills/
 **面向非专业用户**
 
 > 我想开一家花店，需要一个简单的网站首页，帮我设计一下，并告诉我怎么把它做出来。
+
+**每日增量与设计前热身**
+
+> 更新设计知识库，从各来源抓取今天的增量，出一份设计日报。
+>
+> 帮我设计一个 SaaS 定价页之前，先从知识库检索几个可借鉴的组件与动效手法。
 
 ## 创建新技能
 

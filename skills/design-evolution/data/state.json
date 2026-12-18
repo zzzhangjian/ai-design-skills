@@ -1,0 +1,121 @@
+{
+  "per_source": {
+    "awwwards": {
+      "last_fetch": "2026-12-19T01:29:29",
+      "mode": "feed",
+      "last_new": 3,
+      "errors": [],
+      "last_success": "2026-12-19T01:29:34"
+    },
+    "godly": {
+      "last_fetch": "2026-12-19T01:29:34",
+      "mode": "feed",
+      "last_new": 3,
+      "errors": [],
+      "last_success": "2026-12-19T01:29:44"
+    },
+    "scrolltide": {
+      "last_fetch": "2026-12-19T01:29:44",
+      "mode": "feed",
+      "last_new": 0,
+      "errors": [],
+      "last_success": "2026-12-19T01:29:45"
+    },
+    "60fps": {
+      "last_fetch": "2026-12-19T01:29:45",
+      "mode": "feed",
+      "last_new": 0,
+      "errors": [],
+      "last_success": "2026-12-19T01:29:49"
+    },
+    "21st-dev": {
+      "last_fetch": "2026-12-19T01:29:49",
+      "mode": "feed",
+      "last_new": 3,
+      "errors": [],
+      "last_success": "2026-12-19T01:29:54"
+    },
+    "aceternity": {
+      "last_fetch": "2026-12-19T01:29:54",
+      "mode": "feed",
+      "last_new": 3,
+      "errors": [],
+      "last_success": "2026-12-19T01:29:56"
+    },
+    "magicui": {
+      "last_fetch": "2026-12-19T01:29:56",
+      "mode": "feed",
+      "last_new": 3,
+      "errors": [],
+      "last_success": "2026-12-19T01:29:58"
+    },
+    "threejs": {
+      "last_fetch": "2026-12-19T01:29:58",
+      "mode": "feed",
+      "last_new": 3,
+      "errors": [],
+      "last_success": "2026-12-19T01:30:07"
+    },
+    "shadertoy": {
+      "last_fetch": "2026-12-19T01:30:07",
+      "mode": "agent"
+    },
+    "lovable": {
+      "last_fetch": "2026-12-19T01:30:07",
+      "mode": "feed",
+      "last_new": 3,
+      "errors": [],
+      "last_success": "2026-12-19T01:30:32"
+    },
+    "boardui": {
+      "last_fetch": "2026-12-19T01:30:32",
+      "mode": "feed",
+      "last_new": 0,
+      "errors": [],
+      "last_success": "2026-12-19T01:30:37"
+    },
+    "kobra": {
+      "last_fetch": "2026-12-19T01:30:37",
+      "mode": "feed",
+      "last_new": 0,
+      "errors": [],
+      "last_success": "2026-12-19T01:30:40"
+    },
+    "uiarc": {
+      "last_fetch": "2026-12-19T01:30:40",
+      "mode": "feed",
+      "last_new": 0,
+      "errors": [],
+      "last_success": "2026-12-19T01:30:42"
+    },
+    "evilcharts": {
+      "last_fetch": "2026-12-19T01:30:42",
+      "mode": "feed",
+      "last_new": 0,
+      "errors": [],
+      "last_success": "2026-12-19T01:30:43"
+    },
+    "transitions": {
+      "last_fetch": "2026-12-19T01:30:43",
+      "mode": "agent"
+    },
+    "beui": {
+      "last_fetch": "2026-12-19T01:30:43",
+      "mode": "agent"
+    },
+    "affectui": {
+      "last_fetch": "2026-12-19T01:30:43",
+      "mode": "feed",
+      "last_new": 3,
+      "errors": [],
+      "last_success": "2026-12-19T01:30:45"
+    },
+    "bencho": {
+      "last_fetch": "2026-12-19T01:30:45",
+      "mode": "feed",
+      "last_new": 3,
+      "errors": [],
+      "last_success": "2026-12-19T01:30:48"
+    }
+  }
+}

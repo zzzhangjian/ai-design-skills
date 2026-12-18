@@ -29,3 +29,7 @@ venv/
 # Logs
 *.log
 logs/
+
+# design-evolution 无日期 sitemap 的本地基线缓存（体积大，首次运行自动重建）
+skills/design-evolution/data/baselines/
+__pycache__/
