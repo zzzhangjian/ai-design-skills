@@ -92,7 +92,7 @@ skills/<skill-name>/
 先将仓库克隆到本地（把地址替换为实际仓库地址）：
 
 ```bash
-git clone https://github.com/your-name/ai-design-skills.git
+git clone https://github.com/zzzhangjian/ai-design-skills.git
 cd ai-design-skills
 ```
 
