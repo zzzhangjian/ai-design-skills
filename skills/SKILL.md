@@ -1,17 +1,16 @@
 ---
 name: ai-design-skills
 description: >-
-  Four design capabilities: end-to-end UI/UX design down to developer-ready specs
-  (ui-ux-design); evidence-based interface review with P0-P3 findings and code fixes
-  (ui-ux-review); a daily self-evolving design knowledge base searchable for concrete
-  techniques (design-evolution); and the combined warm-up -> design -> review -> learn
-  pipeline. Use for 你有哪些设计技能, what can this project do, or to pick the right
-  skill for a design task.
+  四项设计能力：端到端 UI/UX 设计，从一句话需求到可直接开发的规格（ui-ux-design）；
+  界面评审与修复，按 P0–P3 输出有证据的优化清单，可直接改代码（ui-ux-review）；
+  每日自进化的设计知识库，可检索具体手法与出处（design-evolution）；
+  组合管线：热身 → 设计 → 评审 → 沉淀。用于回答「这个项目能做什么」「你有哪些设计技能」，
+  或为设计任务选择合适的技能。
 ---
 
 # AI Design Skills — 智能体设计能力总览
 
-## 智能体能力 · Agent Capabilities
+## 智能体能力
 
 装备本技能集后，agent 具备四项能力。
 
@@ -56,7 +55,7 @@ ui-ux-review 走查          P0–P3 问题清单，确认后修复
 design-evolution learn     沉淀进 playbook，下次检索更强
 ```
 
-## 适用场景 · When to Apply
+## 适用场景
 
 - 用户问「这个项目能做什么 / 你有哪些设计能力」——按「智能体能力」作答
 - 请求落在单一能力内——直接进入对应子技能
@@ -64,7 +63,7 @@ design-evolution learn     沉淀进 playbook，下次检索更强
 
 不适用：本文件不做设计、评审或检索本身；需求明确时不要经由本文件绕一圈。
 
-## 输入 · Inputs
+## 输入
 
 | 输入 | 路由 |
 |---|---|
@@ -72,7 +71,7 @@ design-evolution learn     沉淀进 playbook，下次检索更强
 | 横跨多阶段的任务（如「设计完再帮我检查」） | 按「能力 4」顺序执行 |
 | 模糊或歧义的请求 | 按「路由规则」判断；仍无法判断时最多问 1 个澄清问题 |
 
-## 工作流程 · Workflow
+## 工作流程
 
 路由规则：
 
@@ -86,14 +85,14 @@ design-evolution learn     沉淀进 playbook，下次检索更强
 
 组合执行时显式传递阶段产物：热身的关键词与手法清单 → 设计的输入；设计的 token 与实现 → 评审的对象；评审的有效结论 → `learn` 的素材。
 
-## 输出规范 · Output Formats
+## 输出规范
 
 - 回答「这个项目能做什么」：按「智能体能力」逐项说明，每项附一个典型提问
 - 路由时：一句话说明选了哪个能力、为什么（例如「这是改版请求，进入 ui-ux-design，并先做知识库热身」）
 - 组合执行：按顺序列出阶段、每阶段调用的技能与关键产出；用户能随时看到进行到哪一步
 - 不在本层复制子技能的输出格式，具体交付物以子技能的输出规范为准
 
-## 质量清单 · Quality Checklist
+## 质量清单
 
 - [ ] 选中的是最具体的能力，而不是用本文件替代子技能干活
 - [ ] 说明了选择理由，用户能预期接下来发生什么
