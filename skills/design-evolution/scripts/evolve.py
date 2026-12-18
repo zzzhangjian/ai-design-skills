@@ -546,4 +546,8 @@ def main(argv=None):
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except BrokenPipeError:
+        # 输出管道被提前关闭（如接 head）时静默退出，不打印回溯
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())

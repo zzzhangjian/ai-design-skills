@@ -154,10 +154,11 @@ done
 **方式三：安装到单个项目（随仓库共享给团队）**
 
 ```bash
-# Claude Code / Grok / Trae / WorkBuddy / Factory Droid 用各自的项目目录，例如：
-cp -R skills/ui-ux-design <你的项目>/.claude/skills/
-# Codex / DeepSeek Harness / OpenCode 认 .agents（OpenCode 也认 .claude）：
-cp -R skills/design-evolution <你的项目>/.agents/skills/
+# 先确保目标目录存在，再复制（Claude Code / Grok / Trae / WorkBuddy / Factory Droid 同理）
+mkdir -p <你的项目>/.claude/skills && cp -R skills/ui-ux-design skills/ui-ux-review <你的项目>/.claude/skills/
+
+# Codex / DeepSeek Harness / OpenCode 认 .agents（OpenCode 也认 .claude）
+mkdir -p <你的项目>/.agents/skills && cp -R skills/design-evolution <你的项目>/.agents/skills/
 ```
 
 **工具细节与注意事项**
