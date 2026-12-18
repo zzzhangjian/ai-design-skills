@@ -13,6 +13,7 @@
 ### 命名
 
 - 目录名与 frontmatter 中的 `name` 一致，使用小写字母和连字符（kebab-case），如 `design-system`
+- 唯一例外：集合级总览 `skills/SKILL.md` 的 `name` 为 `ai-design-skills`（整库品牌标识）
 - 名称描述能力而不是实现，避免过宽（`design`）或过窄（`red-button-hover`）
 
 ### SKILL.md 结构
