@@ -1,17 +1,15 @@
 ---
 name: ai-design-skills
 description: >-
-  Capability manifest of the AI Design Skills collection. Grants four capabilities: end-to-end
-  UI/UX design (ui-ux-design), evidence-based interface review and code fixes (ui-ux-review),
-  a daily self-evolving design knowledge base (design-evolution), and the combined warm-up ->
-  design -> review -> learn pipeline. Use when the user asks what this project can do, 你有哪些
-  设计技能, which capability fits a task, or wants them as one workflow. Routes and sequences
-  only; the named skills do the actual work.
+  Four design capabilities: end-to-end UI/UX design down to developer-ready specs
+  (ui-ux-design); evidence-based interface review with P0-P3 findings and code fixes
+  (ui-ux-review); a daily self-evolving design knowledge base searchable for concrete
+  techniques (design-evolution); and the combined warm-up -> design -> review -> learn
+  pipeline. Use for 你有哪些设计技能, what can this project do, or to pick the right
+  skill for a design task.
 ---
 
 # AI Design Skills — 智能体设计能力总览
-
-本文件向 agent 声明：装备本技能集后你具备哪些能力、每个能力怎么用、能力之间如何衔接。具体执行由各子技能承担，本文件负责判断与调度。
 
 ## 智能体能力 · Agent Capabilities
 
