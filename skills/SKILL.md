@@ -17,7 +17,7 @@ description: >-
 
 装备本技能集后，agent 具备四项能力。
 
-### 能力 1 · 端到端界面设计（`ui-ux-design`）
+### 能力 1 · 端到端界面设计（[`ui-ux-design`](./ui-ux-design/SKILL.md)）
 
 从一句话需求走到可直接开发的方案，而不是泛泛的设计建议：
 
@@ -26,7 +26,7 @@ description: >-
 - **产出**：设计 token（CSS 变量、Tailwind `theme.extend`）、组件规格表（变体 × 状态 × 尺寸）、实现建议、设计决策说明
 - **边界**：不做品牌 VI（Logo / VI），不产出 `.fig` 源文件
 
-### 能力 2 · 评审与修复现有界面（`ui-ux-review`）
+### 能力 2 · 评审与修复现有界面（[`ui-ux-review`](./ui-ux-review/SKILL.md)）
 
 对已存在的界面做有证据、可执行的系统体检：
 
@@ -35,7 +35,7 @@ description: >-
 - **产出**：总体评价 + P0–P3 分级问题清单（每条含位置、证据、影响、具体改法）+ 修改顺序与工作量预估
 - **独有能力 · 修复模式**：用户确认后直接修改代码，逐项对应清单，不顺手重构无关代码
 
-### 能力 3 · 自进化设计知识库（`design-evolution`）
+### 能力 3 · 自进化设计知识库（[`design-evolution`](./design-evolution/SKILL.md)）
 
 本项目的差异化能力：知识库不是静态文档，而是随使用变厚的本地资产。
 
