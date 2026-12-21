@@ -1,5 +1,10 @@
 ---
 name: design-evolution
+slug: user-dacbf710-design-evolution
+displayName: Design Evolution 设计知识库
+version: 1.0.0
+summary: 每日自进化的设计知识库：18 个来源种子，可检索具体手法、组件与出处，越用越准
+license: MIT
 description: >-
   Daily incremental self-evolving design knowledge base. Use when the user asks to run the daily design
   update or "today's design digest" (evolve, 每日增量, 今日灵感), when starting any UI/UX design task and

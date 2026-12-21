@@ -1,10 +1,10 @@
 # AI Design Skills
 
-> 面向前端设计师、软件开发人员与非专业人士的 UI/UX 设计与优化 AI 技能（Skills）仓库
+> 面向前端设计师、软件开发人员与非专业人士的 UI/UX 设计优化与视频剪辑 AI 技能（Skills）仓库
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-A collection of agent skills for UI/UX design and optimization, built for frontend designers, developers, and non-designers.
+A collection of agent skills for UI/UX design and optimization plus video editing, built for frontend designers, developers, and non-designers.
 
 ## 这是什么
 
@@ -33,6 +33,7 @@ AI Design Skills 是一组遵循 `SKILL.md` 格式、可被 Claude Code、Codex�
 | [`ui-ux-design`](./skills/ui-ux-design/SKILL.md) | 从需求出发设计新界面或重构现有界面：信息架构 → 线框 → 视觉方案 → 组件状态 → 设计 token | "帮我设计一个记账 App 的首页" |
 | [`ui-ux-review`](./skills/ui-ux-review/SKILL.md) | 评审截图、代码或线上页面，按 P0–P3 输出可执行的优化清单，确认后可直接修复 | "帮我看看这个登录页哪里可以优化" |
 | [`design-evolution`](./skills/design-evolution/SKILL.md) | 每日从 18 个设计站点（Awwwards、Recent/Godly、60fps.design、Scrolltide、21st.dev、Aceternity、Magic UI、Three.js、Shadertoy 等）增量抓取灵感与技法，本地知识库越用越厚；设计前检索可直接借鉴的手法 | "更新设计知识库，出今日日报" |
+| [`video-editing`](./skills/video-editing/SKILL.md) | 把直播、播客、访谈等长视频剪成爆点 / 花絮 / 综艺感短视频：响度与场景分析定位高能时刻，内置日韩 / 港台 / 欧美风格手法库，ffmpeg 直接产出成片 | "帮我把这段直播录像剪成 3 条爆点短视频" |
 
 ### Roadmap
 
@@ -72,6 +73,10 @@ ai-design-skills/
 │   │   ├── references/        # 每日流程、内容提取指南
 │   │   ├── scripts/           # search.py 检索 / evolve.py 增量与维护
 │   │   └── data/              # 本地知识库 CSV（运行后持续增长）
+│   ├── video-editing/         # 爆点 / 花絮 / 综艺感视频剪辑
+│   │   ├── SKILL.md
+│   │   ├── references/        # 日韩 / 港台 / 欧美风格手法库
+│   │   └── scripts/           # analyze.py 响度 / 静音 / 场景分析
 │   └── ...
 └── templates/
     └── skill/                 # 新技能模板
@@ -127,7 +132,7 @@ cd ai-design-skills
 
 ```bash
 # 每行任选其一执行；SKILLS 变量只是让命令短一点
-SKILLS="skills/ui-ux-design skills/ui-ux-review skills/design-evolution"
+SKILLS="skills/ui-ux-design skills/ui-ux-review skills/design-evolution skills/video-editing"
 
 cp -R $SKILLS ~/.claude/skills/            # Claude Code
 cp -R $SKILLS ~/.factory/skills/           # Factory Droid
@@ -180,7 +185,7 @@ mkdir -p <你的项目>/.agents/skills && cp -R skills/design-evolution <你的�
 
 ### 验证安装
 
-新开一个会话，直接描述设计需求（技能会根据描述自动触发），或询问"你有哪些与 UI/UX 相关的技能？"，确认 `ui-ux-design`、`ui-ux-review` 与 `design-evolution` 已被加载。也可直接说「更新设计知识库，出今日设计日报」验证 design-evolution。
+新开一个会话，直接描述设计需求（技能会根据描述自动触发），或询问"你有哪些与 UI/UX 相关的技能？"，确认 `ui-ux-design`、`ui-ux-review` 与 `design-evolution` 已被加载。也可直接说「更新设计知识库，出今日设计日报」验证 design-evolution，说「帮我把这段视频剪成爆点」验证 video-editing（需要本机已安装 ffmpeg）。
 
 ## 使用示例
 
@@ -205,6 +210,10 @@ mkdir -p <你的项目>/.agents/skills && cp -R skills/design-evolution <你的�
 > 更新设计知识库，从各来源抓取今天的增量，出一份设计日报。
 >
 > 帮我设计一个 SaaS 定价页之前，先从知识库检索几个可借鉴的组件与动效手法。
+
+**视频剪辑**
+
+> 帮我把这段 2 小时的直播录像剪成 3 条 1 分钟以内的爆点短视频，发抖音用，日韩综艺风。
 
 ## 创建新技能
 

@@ -1,5 +1,10 @@
 ---
 name: ui-ux-design
+slug: user-dacbf710-ui-ux-design
+displayName: UI/UX Design 端到端设计
+version: 1.0.0
+summary: 端到端 UI/UX 设计：从需求澄清到可直接开发的设计规格、组件状态表与设计 token
+license: MIT
 description: >-
   End-to-end UI/UX design for new or redesigned product interfaces (web, mobile, desktop).
   Use when the user asks to design a page, screen, app, feature, or redesign an existing UI,

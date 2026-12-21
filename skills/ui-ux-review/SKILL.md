@@ -1,5 +1,10 @@
 ---
 name: ui-ux-review
+slug: user-dacbf710-ui-ux-review
+displayName: UI/UX Review 界面评审修复
+version: 1.0.0
+summary: 界面评审与修复：8 维度检查，输出 P0–P3 有证据问题清单，确认后可直接改代码
+license: MIT
 description: >-
   Review and optimize existing user interfaces from screenshots, source code, live URLs, or descriptions.
   Use when the user asks to review, critique, audit, polish, or improve a UI/UX, find usability or visual
