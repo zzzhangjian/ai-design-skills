@@ -1,10 +1,10 @@
 # AI Design Skills
 
-> 面向前端设计师、软件开发人员与非专业人士的 UI/UX 设计优化与视频剪辑 AI 技能（Skills）仓库
+> 面向前端设计师、软件开发人员与非专业人士的 UI/UX 设计优化、视频剪辑与音乐音频 AI 技能（Skills）仓库
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-A collection of agent skills for UI/UX design and optimization plus video editing, built for frontend designers, developers, and non-designers.
+A collection of agent skills for UI/UX design and optimization, video editing, and music/audio, built for frontend designers, developers, and non-designers.
 
 ## 这是什么
 
@@ -34,6 +34,7 @@ AI Design Skills 是一组遵循 `SKILL.md` 格式、可被 Claude Code、Codex�
 | [`ui-ux-review`](./skills/ui-ux-review/SKILL.md) | 评审截图、代码或线上页面，按 P0–P3 输出可执行的优化清单，确认后可直接修复 | "帮我看看这个登录页哪里可以优化" |
 | [`design-evolution`](./skills/design-evolution/SKILL.md) | 每日从 18 个设计站点（Awwwards、Recent/Godly、60fps.design、Scrolltide、21st.dev、Aceternity、Magic UI、Three.js、Shadertoy 等）增量抓取灵感与技法，本地知识库越用越厚；设计前检索可直接借鉴的手法 | "更新设计知识库，出今日日报" |
 | [`video-editing`](./skills/video-editing/SKILL.md) | 把直播、播客、访谈等长视频剪成爆点 / 花絮 / 综艺感短视频：响度与场景分析定位高能时刻，内置日韩 / 港台 / 欧美风格手法库，ffmpeg 直接产出成片 | "帮我把这段直播录像剪成 3 条爆点短视频" |
+| [`music-audio`](./skills/music-audio/SKILL.md) | 四种情绪预设本地合成 BGM 与音乐片段（调性 / 速度 / seed 可控），给视频做场景对齐配乐与人声 ducking；降噪 / 响度 / 音高 / 格式等音频处理 | "给这个视频配一段轻快的 BGM，说话时自动压低" |
 
 ### Roadmap
 
@@ -77,6 +78,10 @@ ai-design-skills/
 │   │   ├── SKILL.md
 │   │   ├── references/        # 日韩 / 港台 / 欧美风格手法库
 │   │   └── scripts/           # analyze.py 响度 / 静音 / 场景分析
+│   ├── music-audio/           # BGM / 音乐片段生成与音频处理
+│   │   ├── SKILL.md
+│   │   ├── references/        # ffmpeg 音频配方库（全部实测）
+│   │   └── scripts/           # bgm.py 本地合成引擎
 │   └── ...
 └── templates/
     └── skill/                 # 新技能模板
@@ -132,7 +137,7 @@ cd ai-design-skills
 
 ```bash
 # 每行任选其一执行；SKILLS 变量只是让命令短一点
-SKILLS="skills/ui-ux-design skills/ui-ux-review skills/design-evolution skills/video-editing"
+SKILLS="skills/ui-ux-design skills/ui-ux-review skills/design-evolution skills/video-editing skills/music-audio"
 
 cp -R $SKILLS ~/.claude/skills/            # Claude Code
 cp -R $SKILLS ~/.factory/skills/           # Factory Droid
@@ -185,7 +190,7 @@ mkdir -p <你的项目>/.agents/skills && cp -R skills/design-evolution <你的�
 
 ### 验证安装
 
-新开一个会话，直接描述设计需求（技能会根据描述自动触发），或询问"你有哪些与 UI/UX 相关的技能？"，确认 `ui-ux-design`、`ui-ux-review` 与 `design-evolution` 已被加载。也可直接说「更新设计知识库，出今日设计日报」验证 design-evolution，说「帮我把这段视频剪成爆点」验证 video-editing（需要本机已安装 ffmpeg）。
+新开一个会话，直接描述设计需求（技能会根据描述自动触发），或询问"你有哪些与 UI/UX 相关的技能？"，确认 `ui-ux-design`、`ui-ux-review` 与 `design-evolution` 已被加载。也可直接说「更新设计知识库，出今日设计日报」验证 design-evolution，说「帮我把这段视频剪成爆点」验证 video-editing（需要本机已安装 ffmpeg），说「生成一段 30 秒轻快的 BGM」验证 music-audio（无需任何额外依赖）。
 
 ## 使用示例
 
@@ -214,6 +219,10 @@ mkdir -p <你的项目>/.agents/skills && cp -R skills/design-evolution <你的�
 **视频剪辑**
 
 > 帮我把这段 2 小时的直播录像剪成 3 条 1 分钟以内的爆点短视频，发抖音用，日韩综艺风。
+
+**音乐与配乐**
+
+> 给这个 3 分钟的视频配一段轻快的 BGM，说话的时候自动压低，响度达标发抖音。
 
 ## 创建新技能
 

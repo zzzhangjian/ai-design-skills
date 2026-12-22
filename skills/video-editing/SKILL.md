@@ -3,7 +3,7 @@ name: video-editing
 slug: user-dacbf710-video-editing
 displayName: Video Editing 视频剪辑
 version: 1.0.0
-summary: 长视频剪成短视频：响度与场景分析定位高能时刻，爆点、花絮、综艺感三种模式，内置日韩 / 港台 / 欧美风格手法库，ffmpeg 直接出片
+summary: 长视频剪成短视频：响度与场景分析定位高能时刻，爆点、花絮、综艺感三种模式，内置日韩 / 港台 / 欧美风格手法库，含代理加速、稳定修复、一级校正与交付 QC，ffmpeg 直接出片
 license: MIT
 description: >-
   Cut long videos into short-form clips: highlight moments (爆点), bloopers and
@@ -13,8 +13,10 @@ description: >-
   styles (日韩风 reaction cuts and freeze frames, 港台风 slow-mo and replays, 欧美风
   jump cuts and trailer structure), repurpose footage for 抖音/B站/YouTube Shorts, or
   add subtitles, zooms, or sound effects to a cut, or fix pacing and retention
-  problems (dead-air removal, J/L-cuts, hook design, loop endings). Works from a
-  local file or URL and produces finished clips with ffmpeg. Works for editors,
+  problems (dead-air removal, J/L-cuts, hook design, loop endings). Also handles
+  proxy generation and conform, deshake and deflicker, a first-grade color pass
+  with user LUTs, and pre-delivery QC with versioned handoff packages. Works from
+  a local file or URL and produces finished clips with ffmpeg. Works for editors,
   developers, and non-professionals.
 ---
 
@@ -39,17 +41,22 @@ description: >-
 | 视频文件路径 | 直接处理；先 ffprobe 确认可读 |
 | 视频URL | 有下载工具（yt-dlp / curl 直链）时下载到临时目录；下载不了请用户提供文件 |
 | 字幕文件（.srt/.vtt） | 作为选段与花字依据，爆点定位优先级高于响度分析 |
+| 风格参考片 / LUT（.cube） | 参考片用于风格推断；LUT 用 `lut3d` 套用，套前先做一级校正归一 |
 | 只有主题没有素材 | 向用户索要素材；明确说明无法凭空生成实拍视频 |
 | 模式 / 平台 / 条数未说 | 按工作流程第 1 步先问 |
+
+## 后期工序定位
+
+本技能覆盖后期工序链（数据与素材 → 剪辑 → 视效 → 调色 → 音频 → 交付）中 agent 可执行的部分。完整坐标表、修剪刀法对照、叙事语法拉片清单、节奏模型与协作版本规范见 `references/post-map.md`。要点：分析与选段在时间码一致的代理副本上做，成片回批（Conform）到原片；样片确认即画面锁定（Picture Lock），锁定后只做技术性修正；节奏、呼吸与情绪的终审权在人。
 
 ## 工作流程
 
 1. **确认目标**：模式（爆点 / 花絮 / 综艺感 / 简单剪切）、目标平台、单条时长范围、要几条。信息不足先问，最多 3 个问题。产出：明确的需求清单
-2. **检查工具链**：`ffmpeg -version` 与 `ffprobe -version`。缺失时给出安装指引（macOS `brew install ffmpeg`），装好后继续；用户不愿安装则退化为只输出时间码剪辑方案，并明确说明没有产出视频文件
-3. **分析素材**：ffprobe 拿时长、分辨率、音轨；运行 `scripts/analyze.py` 拿响度峰值窗口、静音段、场景切换点。产出：素材分析摘要（时长、轨道、候选时刻表）
-4. **选段**：按「模式标准」把候选时刻落到具体时间码，每段写明入选理由；有字幕时优先按内容语义选段，响度与场景作为佐证。产出：选段清单（表）。选段把握不大或用户要求时，先给清单等确认再执行
-5. **执行剪辑**：按「ffmpeg 配方」先出 1 条样片确认风格，再批量出片。产出：成片文件
-6. **交付**：按「输出规范」输出文件清单、剪辑报告、复剪建议
+2. **检查工具链**：`ffmpeg -version` 与 `ffprobe -version`。缺失时给出安装指引（macOS `brew install ffmpeg`），装好后继续；用户不愿安装则退化为只输出时间码剪辑方案，并明确说明没有产出视频文件。产出：工具链确认
+3. **体检与分析**：ffprobe 拿时长、分辨率、帧率（`r_frame_rate` 与 `avg_frame_rate` 不等即 VFR，先转 CFR）；下载素材先核对校验和；高分辨率 / 长片先生成代理加速；LOG 灰平素材向用户要转换 LUT；再跑 `scripts/analyze.py` 拿响度峰值、静音段、场景切换，以候选为锚点做拉片式通看。产出：素材体检摘要 + 候选时刻表
+4. **选段**：按「模式标准」把候选落到时间码，每段写明入选理由与组接语法（动作匹配 / 视线匹配 / 空镜头遮挡，见 `references/post-map.md` 拉片清单）；有字幕时优先按内容语义选段，响度与场景作为佐证。产出：选段清单（表）。选段把握不大或用户要求时，先给清单等确认再执行
+5. **执行剪辑**：按「ffmpeg 配方」先出 1 条样片（含必要的 deshake 稳定、去闪烁、一级校正与套 LUT），确认风格后批量出片。产出：成片文件
+6. **质检与交付**：QC 检测（黑帧 / 定帧 / 响度 / 校验和，配方见 `references/advanced-recipes.md`），按「输出规范」打包版本化交接包。产出：成片文件 + 交接包
 
 ## 三种模式
 
@@ -167,6 +174,9 @@ ffmpeg -ss <start> -t 5 -i clip.mp4 -vf "fps=12,scale=480:-1:flags=lanczos,split
 1. 选段清单表：文件、源时间码、时长、入选理由、用了哪些效果
 2. 未采用但接近的候选时刻及原因
 3. 复剪建议：指出"想更短从哪切、想更冲击开头怎么换"，给出具体时间码
+4. QC 记录：黑帧 / 定帧检测结果、响度实测值、成片校验和（SHA256）
+
+版本化交接包：文件按 `项目_YYYYMMDD_版本_分辨率` 命名（如 `ai-design_20261222_v2_1080p.mp4`，禁用"最终版"），每次修改只升一号。需要回批到专业软件时附 `cuts.csv` 或 CMX3600 EDL（模板见 `references/advanced-recipes.md`）；涉及混音时按分轨交付（对白 / 音乐 / 音效各一条，配方同前）；音乐素材来源与 seed 写进报告（版权标注）。
 
 三类人群的侧重：
 
@@ -185,7 +195,11 @@ ffmpeg -ss <start> -t 5 -i clip.mp4 -vf "fps=12,scale=480:-1:flags=lanczos,split
 - [ ] 成片用 ffprobe 复检（时长、流完整、非 0 字节），响度已标准化到 `-14 LUFS`
 - [ ] 剪辑报告含选段理由、未采用候选和复剪建议
 - [ ] 素材来源合法，未处理用户无权使用的版权内容
+- [ ] 交付前 QC 通过：无计划外黑帧与定帧（blackdetect / freezedetect），校验和已记录
+- [ ] 代理上做的选段已在原片回批执行，时间码逐帧一致
 
 ## 参考资料
 
 - `scripts/analyze.py`：响度峰值窗口、静音段、场景切换点检测。仅依赖 Python 标准库 + ffmpeg/ffprobe；长视频开 `--no-scenes` 跳过逐帧场景分析以加速
+- `references/post-map.md`：后期工序坐标表、修剪刀法对照、叙事语法拉片清单、节奏模型、协作与版本规范
+- `references/advanced-recipes.md`：代理 / 回批、稳定修复、抠像贴片、一级校正与 LUT、交付 QC、EDL 与分轨配方（全部实测）
