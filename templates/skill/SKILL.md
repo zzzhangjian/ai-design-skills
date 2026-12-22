@@ -1,5 +1,10 @@
 ---
 name: my-skill-name
+slug: your-handle-my-skill-name
+displayName: My Skill 显示名
+version: 1.0.0
+summary: 一句话简介（SkillHub 发布页展示用）
+license: MIT
 description: >-
   (English) One or two sentences: what this skill does and exactly when it should be used.
   Start with the task, then list the trigger scenarios and the user roles it serves.

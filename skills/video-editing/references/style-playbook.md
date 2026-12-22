@@ -61,8 +61,8 @@ ffmpeg -ss <start> -i in.mp4 -t 2 -vf \
   "drawbox=x=iw*0.04:y=ih*0.04:w=iw*0.92:h=ih*0.92:color=white:thickness=6,drawtext=text='REPLAY':fontcolor=white:fontsize=48:x=w-text_w-40:y=60" \
   replay.mp4
 
-# 慢镜段（0.4x）
-ffmpeg -ss <start> -i in.mp4 -t <dur> -vf "setpts=2.5*PTS" -af "atempo=0.4" slow.mp4
+# 慢镜段（0.4x；atempo 下限 0.5，链式两级相乘到达 0.4）
+ffmpeg -ss <start> -i in.mp4 -t <dur> -vf "setpts=2.5*PTS" -af "atempo=0.8,atempo=0.5" slow.mp4
 
 # 与原段拼接（各段编码参数一致时可 -c copy，否则去掉改为重编码）
 printf "file 'main.mp4'\nfile 'replay.mp4'\n" > list.txt

@@ -3,7 +3,7 @@ name: ai-design-skills
 slug: user-dacbf710-ai-design-skills
 displayName: AI Design Skills 设计能力集
 version: 1.0.0
-summary: 四项设计能力总览与路由：端到端设计、界面评审修复、自进化知识库、组合闭环
+summary: 六项能力总览与路由：端到端设计、界面评审修复、自进化知识库、视频剪辑、音乐音频、组合闭环
 license: MIT
 description: >-
   六项能力：端到端 UI/UX 设计，从一句话需求到可直接开发的规格（ui-ux-design）；

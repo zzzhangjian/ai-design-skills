@@ -18,10 +18,12 @@
 import argparse
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from array import array
 
 SAMPLE_RATE = 8000  # 响度分析统一降采样到 8kHz 单声道，精度足够且解析快
@@ -55,15 +57,14 @@ def probe(path: str) -> dict:
         "height": video.get("height") if video else None,
         "fps": video.get("r_frame_rate") if video else None,
         "has_audio": audio is not None,
+        "has_video": video is not None,
     }
 
 
 def loudness_windows(path: str, window: float) -> list[dict]:
     """按窗口计算 RMS (dBFS)，解码在 ffmpeg 内完成，Python 只做分窗求和。"""
-    p = subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", path, "-vn", "-ac", "1",
-         "-ar", str(SAMPLE_RATE), "-f", "s16le", "-"],
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    p = run(["ffmpeg", "-v", "error", "-i", path, "-vn", "-ac", "1",
+             "-ar", str(SAMPLE_RATE), "-f", "s16le", "-"])
     if p.returncode != 0:
         die(f"音频解码失败：{p.stderr.decode(errors='replace').strip()[:300]}")
     samples = array("h")
@@ -87,27 +88,36 @@ def loudness_windows(path: str, window: float) -> list[dict]:
 
 
 def top_peaks(windows: list[dict], top: int, floor_db: float) -> list[dict]:
-    """取 top 个互不重叠的响度峰值窗口，低于 floor_db 的视为背景噪声不入选。"""
-    candidates = sorted(
-        (w for w in windows if w["rms_db"] > floor_db),
-        key=lambda w: w["rms_db"], reverse=True)
-    picked: list[dict] = []
-    for w in candidates:
-        if picked and w["start"] < picked[-1]["end"]:
-            continue  # 与已选峰值重叠，跳过
-        picked.append(w)
-        if len(picked) >= top:
-            break
-    return sorted(picked, key=lambda w: w["start"])
+    """按连续高能区段归组，每段报整段范围与峰值电平；低于 floor_db 不入选。
+
+    相邻（起点距离 ≤ 窗口跨度）的高能窗口归为同一区段，start/end 为区段
+    首尾，rms_db 为段内峰值——同一段连续高能只出一条候选。
+    """
+    span = windows[0]["end"] - windows[0]["start"] if windows else 0.0
+    loud = sorted((w for w in windows if w["rms_db"] > floor_db),
+                  key=lambda w: w["start"])
+    groups: list[list[dict]] = []
+    for w in loud:
+        if groups and w["start"] - groups[-1][-1]["start"] <= span + 1e-9:
+            groups[-1].append(w)
+        else:
+            groups.append([w])
+    best = []
+    for g in groups:
+        peak = max(g, key=lambda x: x["rms_db"])
+        best.append({"start": g[0]["start"], "end": g[-1]["end"],
+                     "rms_db": peak["rms_db"]})
+    return sorted(sorted(best, key=lambda x: x["rms_db"], reverse=True)[:top],
+                  key=lambda x: x["start"])
 
 
 def silences(path: str, noise_db: float, min_dur: float) -> list[dict]:
     """silencedetect 解析静音区间。"""
-    p = subprocess.run(
-        ["ffmpeg", "-v", "info", "-nostats", "-i", path,
-         "-af", f"silencedetect=noise={noise_db}dB:d={min_dur}",
-         "-f", "null", "-"],
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    p = run(["ffmpeg", "-v", "info", "-nostats", "-i", path,
+             "-af", f"silencedetect=noise={noise_db}dB:d={min_dur}",
+             "-f", "null", "-"])
+    if p.returncode != 0:
+        die(f"静音检测失败：{p.stderr.decode(errors='replace').strip()[:300]}")
     text = p.stderr.decode(errors="replace")
     starts = [float(m) for m in re.findall(r"silence_start:\s*([\d.]+)", text)]
     ends = [float(m) for m in re.findall(r"silence_end:\s*([\d.]+)", text)]
@@ -118,20 +128,24 @@ def silences(path: str, noise_db: float, min_dur: float) -> list[dict]:
     return out
 
 
-def escape_filter_path(path: str) -> str:
-    """路径放进 filtergraph 前转义 ffmpeg 元字符。"""
-    return (path.replace("\\", "\\\\").replace("'", "\\'")
-                .replace(":", "\\:").replace(",", "\\,"))
-
-
 def scene_cuts(path: str, threshold: float) -> list[float]:
     """ffprobe 逐帧检测场景切换（select=gt(scene,T)），返回时间点。
 
     注意：需要解码全部视频帧，长视频较慢，可用 --no-scenes 跳过。
+    路径一律经临时符号链接注入 filtergraph——手工转义无法覆盖
+    [ ] ; : ' 等 graph 级元字符（ffmpeg 7.1.1 实测）。
     """
-    fg = f"movie={escape_filter_path(path)},select=gt(scene\\,{threshold})"
-    p = run(["ffprobe", "-v", "error", "-f", "lavfi", fg,
-             "-show_entries", "frame=pts_time", "-of", "csv=p=0"])
+    fd, link = tempfile.mkstemp(prefix="skh_scene_",
+                                suffix=os.path.splitext(path)[1] or ".mp4")
+    os.close(fd)
+    os.remove(link)
+    os.symlink(os.path.abspath(path), link)
+    try:
+        fg = f"movie={link},select=gt(scene\\,{threshold})"
+        p = run(["ffprobe", "-v", "error", "-f", "lavfi", fg,
+                 "-show_entries", "frame=pts_time", "-of", "csv=p=0"])
+    finally:
+        os.remove(link)
     if p.returncode != 0:
         die(f"场景检测失败：{p.stderr.decode(errors='replace').strip()[:300]}")
     times = []
@@ -183,6 +197,9 @@ def main() -> None:
     if args.no_scenes:
         scenes = []
         notes.append("已跳过场景分析（--no-scenes）")
+    elif not info["has_video"]:
+        scenes = []
+        notes.append("无视频轨：跳过场景分析")
     else:
         scenes = scene_cuts(args.video, args.scene_threshold)
 
@@ -206,11 +223,14 @@ def main() -> None:
     for n in notes:
         print(f"注: {n}")
     if peaks:
-        print(f"\n响度峰值 top {len(peaks)}（爆点候选，窗口 {args.window}s）")
+        print(f"\n响度峰值 top {len(peaks)}（爆点候选；检测窗口 {args.window}s，"
+              f"start–end 为连续高能区段范围）")
         print(fmt_table(peaks, ["start", "end", "rms_db"]))
     if sils:
+        rows = [{**s, "end": "至片尾" if s["end"] is None else s["end"]}
+                for s in sils]
         print(f"\n静音段 {len(sils)} 处（花絮候选：停顿 / NG 交界）")
-        print(fmt_table(sils, ["start", "end"]))
+        print(fmt_table(rows, ["start", "end"]))
     if scenes:
         print(f"\n场景切换 {len(scenes)} 处（阈值 {args.scene_threshold}）")
         print("  " + "  ".join(str(t) for t in scenes))

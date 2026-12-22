@@ -82,7 +82,7 @@ description: >-
 
 | 效果 | 规格 | 触发点 |
 |---|---|---|
-| 花字字幕 | 关键词放大 1.3 倍换色，每屏 ≤2 行，上下各留 15% 安全区 | 强调词、梗、数字 |
+| 花字字幕 | 关键词放大 1.3 倍；主色白 `#FFFFFF` + 黑描边（Outline ≥2），强调色 `#FFD700` 或 `#FF3B30` 且必须带描边；每屏 ≤2 行，上下各留 15% 安全区 | 强调词、梗、数字 |
 | 音效 | 转场 whoosh、强调"咚"、笑点后掌声；全片 ≤8 个 | 转场、金句落点、笑点 |
 | 急推急拉 | 画面放大 1.0→1.15，持续 0.3–0.5 秒 | 强调词瞬间 |
 | 变速 | 铺垫 1.2–1.5x，金句 1.0x，收尾可 0.9x | 段落级 |
@@ -147,7 +147,7 @@ ffmpeg -i clip.mp4 -vn -c:a libmp3lame -q:a 4 audio.mp3
 ffmpeg -ss <start> -t 5 -i clip.mp4 -vf "fps=12,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse" preview.gif
 ```
 
-音效素材不随技能分发（版权）：用用户提供的音效文件混入（`-i sfx.wav -filter_complex "[1]adelay=3000|3000[s];[0:a][s]amix=inputs=2:duration=first"`），或用 `anoisesrc` + 音量包络合成简单 whoosh。
+音效素材不随技能分发（版权）：用用户提供的音效文件混入（`-i sfx.wav -filter_complex "[1]adelay=3000|3000[s];[0:a][s]amix=inputs=2:duration=first:normalize=0"`），或用 `anoisesrc` + 音量包络合成简单 whoosh。
 
 ## 平台参数
 
@@ -178,9 +178,9 @@ ffmpeg -ss <start> -t 5 -i clip.mp4 -vf "fps=12,scale=480:-1:flags=lanczos,split
 
 版本化交接包：文件按 `项目_YYYYMMDD_版本_分辨率` 命名（如 `ai-design_20261222_v2_1080p.mp4`，禁用"最终版"），每次修改只升一号。需要回批到专业软件时附 `cuts.csv` 或 CMX3600 EDL（模板见 `references/advanced-recipes.md`）；涉及混音时按分轨交付（对白 / 音乐 / 音效各一条，配方同前）；音乐素材来源与 seed 写进报告（版权标注）。
 
-三类人群的侧重：
+三类人群的侧重（CONTRIBUTING 的「设计师」在本技能映射为剪辑师 / 内容创作者）：
 
-- **剪辑师**：完整时间码表 + ffmpeg 参数（CRF、响度、帧率取舍说明），可直接进自己的时间线
+- **剪辑师 / 设计师**：完整时间码表 + ffmpeg 参数（CRF、响度、帧率取舍说明），可直接进自己的时间线
 - **开发者**：命令序列可脚本化，参数用变量表达，方便批处理多期素材
 - **非专业用户**：成品文件位置 + 每条一句话说明 + 发布到目标平台的操作提示，不展开参数
 

@@ -21,10 +21,17 @@
 ```yaml
 ---
 name: skill-name            # 必填，与目录名一致
+slug: handle-skill-name     # SkillHub 发布：全网唯一、纯 kebab-case，建议 handle 前缀
+displayName: Skill 显示名    # SkillHub 发布：对外展示名称
+version: 1.0.0              # SkillHub 发布：严格 SemVer（x.y.z）
+summary: 一句话简介          # SkillHub 发布：发布页展示用
+license: MIT                # SkillHub 发布：开源许可证
 description: >-              # 必填，英文，说明做什么 + 何时使用 + 面向谁
   ...
 ---
 ```
+
+`name` 与 `description` 是技能加载器读取的必填项；`slug` / `displayName` / `version` / `summary` / `license` 五项是发布到 SkillHub 的必填项——`slug` 全网唯一且纯 kebab-case（不能含下划线），发布前用 `skillhub publish <目录> --dry-run` 本地预检。
 
 正文使用统一的章节结构，便于阅读和维护：
 
