@@ -8,8 +8,10 @@ license: MIT
 description: >-
   End-to-end UI/UX design for new or redesigned product interfaces (web, mobile, desktop).
   Use when the user asks to design a page, screen, app, feature, or redesign an existing UI,
-  or needs a visual direction, color palette, typography scale, spacing system, component states,
-  or design tokens. Guides the agent from clarifying requirements to a structured, developer-ready
+  or needs a visual direction, color palette, typography scale, spacing or grid systems, icon sets,
+  component states, motion details, or design tokens, or asks for personas, journey maps, information architecture, navigation or
+  interaction pattern decisions (toast vs modal, skeleton vs spinner, pagination vs infinite scroll).
+  Guides the agent from clarifying requirements to a structured, developer-ready
   design spec. Works for designers, developers, and non-designers.
 ---
 
@@ -52,11 +54,14 @@ description: >-
 
 对非专业用户：避免术语，用"你希望用户打开后第一眼看到什么？"这类问题引导。对设计师和开发者：可以直接询问技术栈、组件库和设计约束。
 
+输入只有一句话时，先产出轻量研究工件再设计：1 个假设用户画像（标注"基于假设"）+ 复杂流程的 3–5 步旅程图（触点 / 情绪 / 痛点）。工件定义与用法见 `references/ux-map.md` 第一节。
+
 ### 2. 信息架构与页面结构
 
 - 列出页面需要承载的信息与操作，按用户任务排优先级
 - 画出页面结构（ASCII 线框或分区块的文字描述），标注每个区域的目的
 - 明确导航位置、主操作（Primary CTA）与次操作
+- 内容项较多时按主题聚类（亲和图思路）提出 2–3 种结构方案供选择；IA 定稿自检（树状测试口径）：新用户能否在 3 层内找到每项核心内容；导航控件选型（面包屑 / 标签页 / 筛选器 / 分页 vs 无限滚动）见 `references/ux-map.md` 第二节
 
 ### 3. 视觉方案
 
@@ -66,6 +71,7 @@ description: >-
 - **字体**：字体族（含系统字体回退链）、字号阶梯（如 12 / 14 / 16 / 20 / 24 / 32）、行高、字重
 - **间距与布局**：基于 4 / 8px 网格的间距阶梯、栅格列数、最大内容宽度、圆角与阴影层级
 - **风格说明**：一句话概括视觉方向，并说明为什么适合目标用户与调性
+- 色阶结构（50–900）、字号阶梯生成比例、行长与行高数值、透明度与阴影分层、图标网格与图片裁切规则按 `references/ui-map.md` 第二～五节执行，此处给最终数值
 
 ### 4. 组件与状态
 
@@ -74,11 +80,14 @@ description: >-
 - 变体：Primary / Secondary / Ghost / Destructive 等
 - 状态：default、hover、focus、active、disabled；异步组件补充 loading、empty、error
 - 尺寸与间距的具体数值
+- 反馈与容器模式（吐司 / 模态 / 抽屉 / 工具提示）、加载形态（骨架屏 / 转圈）、列表形态（分页 / 无限滚动）按 `references/ux-map.md` 第三节选型表决定，选型结论写进组件规格
+- 输入类控件选型（单选框 / 复选框 / 下拉 / 开关 / 滑块 / 标签）与按钮层级、动效时长与缓动曲线按 `references/ui-map.md` 第六、十节；错误提示按三段式（发生了什么 + 为什么 + 怎么办）写进规格
 
 ### 5. 响应式与无障碍基线
 
 - 断点策略与各断点下的布局变化（如三栏 → 两栏 → 单栏，表格 → 卡片列表）
 - 无障碍基线（WCAG 2.1 AA）：键盘可达、焦点可见、表单控件有 label、图片有 alt、触控目标不小于 44×44px、不仅靠颜色传达状态
+- 移动优先（先 375px 单列再向上扩展）、断点 ≤4 个、自适应 vs 响应式选型、安全区避让与平台控件习惯按 `references/ui-map.md` 第九节
 
 ## 输出规范
 
@@ -90,6 +99,8 @@ description: >-
 4. **响应式说明**
 5. **实现建议**：推荐的 HTML 结构、语义化标签、可用的组件库、建议的实现顺序
 6. **设计决策说明**：关键取舍及理由，用用户能理解的语言
+
+交付分层按不确定性决定：结构未定先给线框确认，流程需验证时标注关键交互点（原型说明），视觉定稿后给 token 与组件规格。面向开发交接时附设计规范要点、切图清单与状态 / 变体表（交接包惯例见 `references/ux-map.md` 第五节）。
 
 对设计师：侧重 token 表、组件规格和可复用的样式说明。对开发者：侧重可直接粘贴的 CSS / Tailwind 和结构建议。对非专业用户：先用通俗语言描述方案，再附技术细节。
 
@@ -105,3 +116,12 @@ description: >-
 - [ ] 所有操作都可以用键盘完成，焦点顺序合理
 - [ ] 设计 token 可以直接复制使用，没有"待定"占位
 - [ ] 每个视觉元素都有目的，没有用渐变、阴影、动效堆砌装饰
+- [ ] 间距与字号全部取自统一刻度，正文行长在可读区间（45–75 字符 / 中文 25–40 字），没有离群值
+- [ ] 图标来自同一图标集，纯图标带 tooltip 或 aria-label；图片按容器比例裁切且主体未被裁丢
+- [ ] 反馈与容器模式选型符合选型表：吐司不承担决策、模态不滥用、空状态都有下一步引导
+- [ ] 结构方案经树状测试口径自检，新用户 3 层内可达核心内容
+
+## 参考资料
+
+- `references/ux-map.md`：设计过程知识地图——轻量研究工件（画像 / 旅程 / 亲和图）、IA 与导航选型、交互模式选型表、视觉秩序规则、分层交付与交接包，按工作流阶段查阅
+- `references/ui-map.md`：UI 视觉系统知识地图——视觉层级与格式塔、栅格与间距刻度、色彩体系与色阶、字体排印数值、图标图片规则、控件选型、状态矩阵与错误三段式、响应式与安全区、动效时长与缓动，按设计结果层面查阅
