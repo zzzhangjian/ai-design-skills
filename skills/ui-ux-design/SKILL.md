@@ -10,7 +10,8 @@ description: >-
   Use when the user asks to design a page, screen, app, feature, or redesign an existing UI,
   or needs a visual direction, color palette, typography scale, spacing or grid systems, icon sets,
   component states, motion details, or design tokens, or asks for personas, journey maps, information architecture, navigation or
-  interaction pattern decisions (toast vs modal, skeleton vs spinner, pagination vs infinite scroll).
+  interaction pattern decisions (toast vs modal, skeleton vs spinner, pagination vs infinite scroll),
+  strategy anchors (JTBD, value proposition, MVP scope), or service blueprints.
   Guides the agent from clarifying requirements to a structured, developer-ready
   design spec. Works for designers, developers, and non-designers.
 ---
@@ -56,6 +57,8 @@ description: >-
 
 输入只有一句话时，先产出轻量研究工件再设计：1 个假设用户画像（标注"基于假设"）+ 复杂流程的 3–5 步旅程图（触点 / 情绪 / 痛点）。工件定义与用法见 `references/ux-map.md` 第一节。
 
+策略锚点先行：一句话价值主张（为谁解决什么问题、凭什么独特）+ JTBD 问句（用户雇佣这个产品完成什么任务）+ MVP 范围（第一版只做验证核心价值的最小集合，基本型 + 1 个兴奋型）。取舍规则见 `references/ux-map.md` 第七节。
+
 ### 2. 信息架构与页面结构
 
 - 列出页面需要承载的信息与操作，按用户任务排优先级
@@ -80,7 +83,7 @@ description: >-
 - 变体：Primary / Secondary / Ghost / Destructive 等
 - 状态：default、hover、focus、active、disabled；异步组件补充 loading、empty、error
 - 尺寸与间距的具体数值
-- 反馈与容器模式（吐司 / 模态 / 抽屉 / 工具提示）、加载形态（骨架屏 / 转圈）、列表形态（分页 / 无限滚动）按 `references/ux-map.md` 第三节选型表决定，选型结论写进组件规格
+- 反馈与容器模式（吐司 / 模态 / 抽屉 / 工具提示）、加载形态（骨架屏 / 转圈）、列表形态（分页 / 无限滚动）按 `references/ux-map.md` 第三节选型表决定，选型结论写进组件规格；复杂流程按渐进披露或向导拆步，错误预防（约束 / 默认值 / 即时校验）、撤销与表单基线（单列、label 常显、错误就近）同见第三节
 - 输入类控件选型（单选框 / 复选框 / 下拉 / 开关 / 滑块 / 标签）与按钮层级、动效时长与缓动曲线按 `references/ui-map.md` 第六、十节；错误提示按三段式（发生了什么 + 为什么 + 怎么办）写进规格
 
 ### 5. 响应式与无障碍基线
@@ -120,8 +123,10 @@ description: >-
 - [ ] 图标来自同一图标集，纯图标带 tooltip 或 aria-label；图片按容器比例裁切且主体未被裁丢
 - [ ] 反馈与容器模式选型符合选型表：吐司不承担决策、模态不滥用、空状态都有下一步引导
 - [ ] 结构方案经树状测试口径自检，新用户 3 层内可达核心内容
+- [ ] 无暗模式：取消路径与订阅同样清晰、无预勾选同意、无虚假紧迫；隐私默认最小收集
+- [ ] 关键流程有正向峰值时刻，结尾（成功页 / 确认页）完整不掉链子
 
 ## 参考资料
 
-- `references/ux-map.md`：设计过程知识地图——轻量研究工件（画像 / 旅程 / 亲和图）、IA 与导航选型、交互模式选型表、视觉秩序规则、分层交付与交接包，按工作流阶段查阅
+- `references/ux-map.md`：设计过程知识地图——轻量研究工件（画像 / 旅程 / 亲和图 / JTBD / 竞品分析）、IA 与导航选型、交互模式选型表（含渐进披露 / 向导 / 错误预防）、视觉秩序规则、分层交付与交接包、策略与商业锚点、服务设计视角、伦理与包容禁令，按工作流阶段查阅
 - `references/ui-map.md`：UI 视觉系统知识地图——视觉层级与格式塔、栅格与间距刻度、色彩体系与色阶、字体排印数值、图标图片规则、控件选型、状态矩阵与错误三段式、响应式与安全区、动效时长与缓动，按设计结果层面查阅

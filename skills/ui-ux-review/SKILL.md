@@ -9,8 +9,8 @@ description: >-
   Review and optimize existing user interfaces from screenshots, source code, live URLs, or descriptions.
   Use when the user asks to review, critique, audit, polish, or improve a UI/UX, find usability or visual
   problems, or fix issues like clutter, poor hierarchy, inconsistent styling, low contrast, confusing flows,
-  or low conversion, or asks for cognitive walkthroughs or metric-driven diagnosis (conversion, retention,
-  task success). Produces a prioritized, actionable issue list (P0-P3) with evidence and concrete fixes,
+  or low conversion, or asks for cognitive walkthroughs, metric-driven diagnosis (conversion, retention,
+  task success), SUS questionnaires, or dark-pattern audits. Produces a prioritized, actionable issue list (P0-P3) with evidence and concrete fixes,
   and can apply the fixes to code when asked. Works for designers, developers, and non-designers.
 ---
 
@@ -49,9 +49,9 @@ description: >-
 
 逐个维度检查，只记录真实存在的问题，不为凑数而列。
 
-1. **可用性与流程**：用户能否在几秒内明白"这是什么、我能做什么、下一步点哪里"；任务步骤是否最短。对照 Nielsen 十大启发式：系统状态可见、匹配真实世界、用户控制与自由、一致性与标准、防错、识别优于回忆、灵活高效、美学与极简、帮助用户从错误中恢复、帮助与文档。任务流逐条做认知走查四问：知道该做什么吗、找得到控件吗、会操作吗、看得懂反馈吗；控件可供性明确（可点击的看起来像按钮），导航模式配套正确（面包屑 / 标签页 / 筛选器 / 分页 vs 无限滚动）
+1. **可用性与流程**：用户能否在几秒内明白"这是什么、我能做什么、下一步点哪里"；任务步骤是否最短。对照 Nielsen 十大启发式：系统状态可见、匹配真实世界、用户控制与自由、一致性与标准、防错、识别优于回忆、灵活高效、美学与极简、帮助用户从错误中恢复、帮助与文档。任务流逐条做认知走查四问：知道该做什么吗、找得到控件吗、会操作吗、看得懂反馈吗；控件可供性明确（可点击的看起来像按钮），导航模式配套正确（面包屑 / 标签页 / 筛选器 / 分页 vs 无限滚动）。按峰终定律检查关键流程的高峰时刻与结尾（成功页 / 收据）；排查暗模式：确认陷阱、虚假紧迫、隐藏费用、强退订、预勾选同意——清单与判级见 `references/ui-checklist.md` 第八节
 2. **信息层级与视觉**：主次是否分明、对齐与间距是否一致、字体与色彩是否统一、是否有无关装饰；数值口径（主焦点唯一、相邻层级字号比 ≥1.25、对齐错位 >2px、间距核对 4/8 刻度、正文行长 45–75 字符）与图标 / 排印细则见 `references/ui-checklist.md` 第一～四节
-3. **文案**：是否清晰、简洁、以行动为导向；按钮文字是否说明结果；错误提示是否告诉用户怎么做
+3. **文案**：是否清晰、简洁、以行动为导向；按钮文字是否说明结果；错误提示是否告诉用户怎么做；微文案口径——按钮用动词 + 结果，提示解释"为什么"而非只报状态，同一概念全站同词（标签系统一致性）
 4. **表单与转化**：字段是否必要、分组是否合理、校验时机、错误提示位置、CTA 是否突出；错误提示按三段式核对：发生了什么 + 为什么 + 怎么办
 5. **响应式与跨端**：小屏是否溢出或拥挤、触控目标是否够大；按 `references/ui-checklist.md` 第六节核对常见断点（375 / 768 / 1024）、触控目标 44×44px、安全区避让
 6. **无障碍**：对比度（正文 ≥4.5:1，大字与 UI 组件 ≥3:1）、键盘可达、焦点可见、label / alt、是否仅靠颜色传达信息、标题层级；纯图标控件必须有可访问名称
@@ -91,7 +91,7 @@ description: >-
 
 ### 4. 后续
 
-询问用户是否需要：直接修改代码实现修复、输出修改后的设计 token，或针对某个问题深入展开。给出后续验证建议：修复后的可用性回归（5 名用户口径）、单变量 A/B 测试、关键漏斗埋点——方法与适用条件见 `references/eval-map.md`。
+询问用户是否需要：直接修改代码实现修复、输出修改后的设计 token，或针对某个问题深入展开。给出后续验证建议：修复后的可用性回归（5 名用户口径）、10 题 SUS 问卷基线（68 为均值线）、单变量 A/B 测试、关键漏斗埋点——方法与适用条件见 `references/eval-map.md`。
 
 ## 修复模式
 
@@ -112,5 +112,5 @@ description: >-
 
 ## 参考资料
 
-- `references/eval-map.md`：评审方法选型（认知走查、有声思维、任务 / 错误分析）、可用性五维结论用语（可学习性 / 效率 / 可记忆性 / 容错 / 满意度）、指标定位表（转化 / 留存 / 跳出 / 任务成功率 / CSAT / NPS）、后续验证建议
-- `references/ui-checklist.md`：各维度量化检查细则——层级与对齐口径、色彩对比硬指标、排印与图标一致性、状态矩阵核对表、响应式与安全区、视觉走查 / 设计 QA 口径（上线前走查场景用第七节）
+- `references/eval-map.md`：评审方法选型（认知走查、有声思维、任务 / 错误分析、SUS 量表、HEART 框架）、可用性五维结论用语（可学习性 / 效率 / 可记忆性 / 容错 / 满意度）、指标定位表（转化 / 漏斗 / 留存 / 跳出 / 任务成功率 / CSAT / NPS）、后续验证建议
+- `references/ui-checklist.md`：各维度量化检查细则——层级与对齐口径、色彩对比硬指标、排印与图标一致性、状态矩阵核对表、响应式与安全区、视觉走查 / 设计 QA 口径（上线前走查场景用第七节）、暗模式与伦理检查（第八节，发现即从严判级）
